@@ -1,0 +1,28 @@
+.wx-hero{background:radial-gradient(ellipse at 76% 47%,#164e63,#0d2942 45%,#061326 82%)}
+.wx-hero h1{max-width:16ch}.wx-hero h1 em{color:#a9e9ff}
+.wx-photo{margin:0;min-width:0}
+.wx-photo img{display:block;width:100%;height:auto;border-radius:1.2rem;border:1px solid #83b2c2;box-shadow:0 28px 70px -43px #62ceef}
+.wx-photo figcaption,.wx-foot{font-size:.875rem;color:#c1d9e8;margin-top:.65rem}
+#example{scroll-margin-top:5rem}
+.wx-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem;margin-top:1.45rem}
+.wx-panel{min-width:0;border:1px solid #658fa7;border-radius:1.15rem;background:linear-gradient(145deg,#153b52,#0b2137);padding:clamp(.85rem,3vw,1.6rem)}
+.wx-title{display:flex;flex-wrap:wrap;gap:.4rem .7rem;justify-content:space-between;align-items:center}
+.wx-title h3{margin:0}.wx-badge{border:1px solid #75a4bc;border-radius:1.5rem;padding:.3rem .6rem;color:#d6f4ff;font-size:.875rem}
+.wx-times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin:1rem 0}
+.wx-times button{background:#183b52;border:1px solid #7aabc0;color:#effaff;min-height:44px;border-radius:.7rem;font:inherit;cursor:pointer}
+.wx-times button[aria-pressed=true]{background:#a9e9ff;color:#09243a;border-color:#a9e9ff;font-weight:750}
+.wx-times button:focus-visible{outline:2px solid white;outline-offset:2px}
+.wx-temp{font-weight:780;font-size:clamp(2.25rem,6vw,3.6rem);line-height:1.1;color:#c3edff;margin:.75rem 0 .12rem}
+.wx-cond{font-weight:700;font-size:1.15rem;margin:.2rem 0}
+#wx-note{color:#cadce8;margin:.4rem 0 0}
+.wx-compare table{width:100%;table-layout:fixed;text-align:left;border-collapse:collapse;color:#e7f6ff}
+.wx-compare caption{font-weight:750;text-align:left;font-size:1.2rem;margin-bottom:.6rem}
+.wx-compare td,.wx-compare th{border-bottom:1px solid #557f94;padding:.61rem .32rem;overflow-wrap:anywhere}
+.wx-compare th:nth-child(2){width:28%}
+.wx-compare tr[aria-current=true]{background:#235473}
+.wx-points{margin-top:1.2rem}
+@media(max-width:730px){.wx-grid{grid-template-columns:1fr}}
+@media(max-width:380px){.wx-compare table{font-size:.9rem}}
+#hot-day{scroll-margin-top:5rem}
+.wx-day-copy{max-width:68ch;color:#c9ddeb}
+.wx-day-copy a{color:#a9e9ff;text-underline-offset:.2em}

@@ -1,0 +1,45 @@
+.diet-hero{background:radial-gradient(ellipse at 80% 40%,#1c4344,#101f35 54%,#071325 86%)}
+.diet-hero h1 em{color:#a7eed3}
+.diet-photo{min-width:0;margin:0}
+.diet-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:1.2rem;border:1px solid #789e94}
+.diet-photo figcaption,.diet-small,.diet-example p{color:#c1d8e8}
+.diet-photo figcaption{margin:.55rem 0 0;font-size:.875rem}
+.diet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.2rem,4vw,3.25rem);align-items:start}
+.diet-example{margin:0;border-color:#629e93;background:linear-gradient(145deg,#143840,#0a1a2f)}
+.diet-example details{border-top:1px solid #447375;padding:.2rem .15rem}
+.diet-example summary{cursor:pointer;color:#e1faf0;font-weight:750;padding:.7rem .15rem;min-height:44px}
+.diet-example summary:focus-visible{outline:2px solid #a7eed3;outline-offset:2px}
+.diet-example details p{margin:.4rem 0 1rem}
+.diet-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.diet-kpis p{background:#092835;border:1px solid #436f73;border-radius:.65rem;font-size:.875rem;padding:.55rem;overflow-wrap:anywhere}
+.diet-kpis strong{color:#9deacc}
+.diet-cards{margin-top:1.2rem}
+#daily-weekly{scroll-margin-top:5rem}
+@media(max-width:740px){.diet-grid{grid-template-columns:1fr}}
+#weekly-charts{scroll-margin-top:5rem}
+.nc-card{min-width:0}
+.nc-picker{position:relative;min-width:0;margin:0;padding:0;border:0}
+.nc-picker legend{font-size:.875rem;color:#c1d8e8;margin-bottom:.4rem}
+.nc-control{position:absolute;width:1px;height:1px;opacity:0}
+.nc-picker label{display:inline-flex;align-items:center;min-height:44px;padding:.31rem .7rem;margin:0 .24rem .35rem 0;border:1px solid #739991;border-radius:999px;background:#0c2736;color:#e2f5ee;font-size:.875rem;font-weight:700;cursor:pointer}
+.nc-control:checked+label{background:#a7eed3;color:#0c2930;border-color:#a7eed3}
+.nc-control:focus-visible+label{outline:2px solid white;outline-offset:2px}
+.nc-panel{display:none;--accent:#83e0f0}
+#nc-water:checked~.nc-water,#nc-protein:checked~.nc-protein,#nc-calories:checked~.nc-calories{display:block}
+.nc-protein{--accent:#f2a2b5}
+.nc-calories{--accent:#f7cd79}
+.nc-figure{margin:1rem 0 .75rem}
+.nc-figure h3{margin:0 0 .6rem;font-size:1.05rem;color:#e8fff4}
+.nc-figure h3 span{color:#b6d4dc;font-weight:500}
+.nc-visual{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.15rem;padding-top:.32rem}
+.nc-y{height:8.25rem;display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-right:.26rem;font-size:.75rem;color:#c1d8e8;line-height:1}
+.nc-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.nc-bars li{text-align:center;font-size:.75rem;color:#def3ef}
+.nc-track{height:8.25rem;position:relative;display:flex;justify-content:center;align-items:end;border-top:1px solid #476b76;border-bottom:1px solid #648c96}
+.nc-track::before{content:"";position:absolute;width:100%;top:50%;border-top:1px dashed #476b76}
+.nc-bar{position:relative;display:block;width:63%;max-width:2rem;height:var(--value);border-radius:.3rem .3rem 0 0;background:var(--accent)}
+.nc-gap{position:relative;font-style:normal;color:#c1d8e8;padding:0 0 .32rem}
+.nc-bars li span{display:block;padding:.35rem 0}
+.nc-figure figcaption{color:#c1d8e8;font-size:.9rem}
+.nc-table table{width:100%;border-collapse:collapse;font-size:.875rem;text-align:left;color:#e2f5ee}
+.nc-table td,.nc-table th{padding:.38rem;border-top:1px solid #476b76}

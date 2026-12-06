@@ -1,0 +1,44 @@
+.blood-hero{background:radial-gradient(ellipse at 76% 64%,#30263f,#181d39 43%,#040d1e 78%)}
+.blood-hero h1{max-width:14ch}
+.blood-hero .journey-figure img{aspect-ratio:3/2;object-fit:cover}
+.blood-intro{max-width:65ch}
+.blood-report{margin-top:1.3rem;max-width:48rem}
+.blood-report-head{display:flex;align-items:flex-start;gap:.85rem;justify-content:space-between;flex-wrap:wrap}
+.blood-report-head h3{margin:.24rem 0}.blood-report-head p:last-child{margin:.4rem 0 .75rem;color:#c5d7ec}
+.blood-status{border:1px solid #9a7647;border-radius:999px;background:#342b25;padding:.22rem .65rem;color:#ffdfa5;font-weight:750;font-size:.875rem}
+.blood-row{margin-top:.6rem;border:1px solid #526887;border-radius:.85rem;overflow:hidden;background:#121f39}
+.blood-row summary{cursor:pointer;min-height:3.5rem;display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.7rem .88rem;list-style:none}
+.blood-row summary::-webkit-details-marker{display:none}
+.blood-row summary::after{content:"+";color:#c9c5ff;font-size:1.35rem}.blood-row[open] summary::after{content:"−"}
+.blood-row summary:focus-visible{outline:2px solid #c9ddff;outline-offset:-3px}
+.blood-row small{display:block;color:#ccdaea;font-size:.875rem}
+.blood-row-body{padding:0 .88rem .65rem}.blood-row-body dl{margin:0}
+.blood-row-body dl div{border-top:1px solid #3d5272;display:grid;grid-template-columns:1fr 1.25fr;gap:.7rem;padding:.45rem 0}
+.blood-row-body dt{font-weight:700}.blood-row-body dd{margin:0;color:#c5d7ec}
+.blood-hero h1{max-width:12ch}
+.blood-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,5vw,4rem)}
+.blood-split .journey-figure img{aspect-ratio:3/2;object-fit:cover}
+.blood-chart{display:block;width:100%;height:clamp(70px,11vw,106px);margin:.55rem 0 .7rem}
+.blood-sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:.65rem}
+.blood-sources .blood-row{margin:0}
+.blood-chart-note{margin:1rem 0 0;color:#c5d7ec}
+.blood-row-body p{margin:.5rem 0;font-size:1rem}
+.blood-pillars{margin-top:1.35rem}
+@media(max-width:720px){.blood-split{grid-template-columns:1fr}.blood-sources{grid-template-columns:1fr}}
+
+.blood-language-picker{margin:1.1rem 0 0;padding:0;border:0;min-inline-size:0}
+.blood-language-picker legend{padding:0;margin:0 0 .65rem;font-weight:700;color:#f0f5ff}
+.blood-language-options{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .8rem}
+.blood-language-option{position:relative;display:inline-flex}
+.blood-language-option input{position:absolute;inline-size:1px;block-size:1px;opacity:0}
+.blood-language-option span{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .78rem;border-radius:999px;border:1px solid #7e89b0;color:#e8f2ff;background:#172646;cursor:pointer}
+.blood-language-option input:checked+span{background:#1e5179;border-color:#9adfff;color:#fff;box-shadow:0 10px 24px -13px #80ccff}
+.blood-language-option input:focus-visible+span{outline:2px solid #bbe9fc;outline-offset:2px}
+.blood-language-panel{border:1px solid #577096;border-radius:.85rem;background:#142442;color:#e0eaf8;padding:.83rem 1rem;text-align:start}
+.blood-language-panel h3{margin:.15rem 0 .45rem;font-size:1.15rem}
+.blood-language-panel p{margin:0;line-height:1.6}
+.blood-language-source{margin:.6rem 0 0}
+@supports selector(:has(*)){
+.blood-language-panel{display:none}
+.blood-language-picker:has(#blood-lang-ar:checked) .blood-language-panel[lang="ar"],.blood-language-picker:has(#blood-lang-sq:checked) .blood-language-panel[lang="sq"],.blood-language-picker:has(#blood-lang-en:checked) .blood-language-panel[lang="en"],.blood-language-picker:has(#blood-lang-fa:checked) .blood-language-panel[lang="fa"],.blood-language-picker:has(#blood-lang-tr:checked) .blood-language-panel[lang="tr"],.blood-language-picker:has(#blood-lang-ro:checked) .blood-language-panel[lang="ro"],.blood-language-picker:has(#blood-lang-es:checked) .blood-language-panel[lang="es"],.blood-language-picker:has(#blood-lang-el:checked) .blood-language-panel[lang="el"]{display:block}
+}

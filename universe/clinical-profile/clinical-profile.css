@@ -1,0 +1,13 @@
+.clinical-hero{background:radial-gradient(ellipse at 76% 69%,#173452,#0c1d38 50%,#040d1e 81%)}
+.clinical-hero h1{max-width:18ch}
+.profile-record{display:grid;gap:.4rem;margin:1.05rem 0 1rem}
+.profile-record>div{border-bottom:1px solid #2e5279;padding:.55rem 0 .7rem}
+.profile-record dt{font-weight:690;color:#d9ebff}
+.profile-record dd{margin:0;color:#becee4}
+.profile-sharing{border:1px solid #446e93;border-radius:.76rem;background:#142c4a}
+.profile-sharing summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:48px;padding:.62rem .8rem;font-weight:645;cursor:pointer;list-style:none;color:#d8eeff}
+.profile-sharing summary::-webkit-details-marker{display:none}
+.profile-sharing summary::after{content:"+";color:#89cbf3;font-size:1.15rem}
+.profile-sharing[open] summary::after{content:"−"}
+.profile-sharing summary:focus-visible{outline:2px solid #a9e0ff;outline-offset:2px;border-radius:.7rem}
+.profile-sharing p{padding:0 .8rem .85rem}

@@ -1,0 +1,60 @@
+.diabetes-hero{background:radial-gradient(ellipse at 75% 48%,#183f42,#102a3d 45%,#071325 83%)}
+.diabetes-hero h1 em{color:#b1f2ce}
+.diab-photo{margin:0;min-width:0}
+.diab-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:1.2rem;border:1px solid #8ab6a9;box-shadow:0 26px 54px -34px #9bd8c5}
+.diab-photo figcaption{color:#bed6e5;margin:.55rem 0 0;font-size:.875rem}
+#a-day{scroll-margin-top:5rem}
+.diab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.15rem,4vw,3rem);align-items:start}
+.diab-points{display:grid;gap:.75rem;margin:1rem 0}
+.diab-points div{padding-left:.75rem;border-left:2px solid #65b4ac}
+.diab-points strong{color:#dcf7ee}
+.diab-points p,.diab-demo details p{color:#c1d8e8;margin:.3rem 0 0}
+.diab-demo{border-color:#6faaa0;background:linear-gradient(145deg,#123b42,#0d1d32)}
+.diab-demo ol{list-style:none;padding:0;margin:0 0 .85rem}
+.diab-demo li{border-top:1px solid #538287}
+.diab-demo summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.25rem .85rem;min-height:48px;list-style:none;cursor:pointer;padding:.52rem .24rem;color:#e7f8ef}
+.diab-demo summary::-webkit-details-marker{display:none}
+.diab-demo summary span{font-size:.875rem;color:#b2e2d1}
+.diab-demo details p{padding:0 .25rem .7rem}
+.diab-demo summary:focus-visible{outline:2px solid #aaefdc;outline-offset:-2px}
+@media(max-width:740px){.diab-grid{grid-template-columns:1fr}}
+.diab-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1.4rem}
+.diab-metrics{padding-left:1rem;border-left:2px solid #65b4ac;color:#c1d8e8}
+.diab-metrics dt{color:#dcf7ee;font-weight:750;margin-top:.65rem}
+.diab-metrics dd{margin:.15rem 0 .65rem}
+.diab-periods{display:flex;flex-wrap:wrap;gap:.4rem;margin:.65rem 0 1rem}
+.diab-periods button{font:inherit;font-size:.875rem;font-weight:720;color:#e3f9f1;background:#112e3b;border:1px solid #779e9d;border-radius:2rem;padding:.45rem .7rem;min-height:44px;cursor:pointer}
+.diab-periods button[aria-pressed="true"]{background:#9ef1c9;color:#092925;border-color:#9ef1c9}
+.diab-periods button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.diab-chart{display:block;width:100%;border-radius:.8rem;background:#0d2837}
+#diab-period-note,.diab-boundary{color:#c1d8e8}
+.diab-boundary{margin-top:1.25rem}
+#experience,#trends,#care{scroll-margin-top:5rem}
+@media(max-width:740px){.diab-feature-grid{grid-template-columns:1fr}}
+.diab-intro{max-width:53rem;margin-bottom:clamp(1.4rem,3vw,2.65rem)}
+.diab-intro h1{max-width:22ch}
+.diab-hero-visuals{align-items:start}
+.diab-hero-visuals .diab-photo img{aspect-ratio:3/2}
+.diab-hero-visuals .diab-dash{margin:0}
+.diab-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.8rem 0}
+.diab-stat-grid>div,.diab-mini{padding:clamp(.58rem,2vw,.95rem);border:1px solid #4c807f;border-radius:.8rem;background:#102b39}
+.diab-stat-grid span{display:block;color:#c4e2e1;font-size:.875rem}
+.diab-stat-grid strong{display:block;color:#b5f7d6;font-size:clamp(1.55rem,4vw,2.45rem);line-height:1.15;margin:.28rem 0}
+.diab-stat-grid small{font-size:.52em}
+.diab-mini p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;margin:0 0 .35rem}
+.diab-mini p span{font-size:.875rem;color:#c4e2e1}
+.diab-mini svg{display:block;width:100%;height:auto}
+.diab-axis{display:flex;justify-content:space-between;gap:.2rem;margin-top:.3rem;color:#c4e2e1;font-size:.875rem}
+.dia-inline{display:inline-block;margin-top:.65rem;color:#b5f7d6;text-underline-offset:.2em}
+.diab-history{margin-top:1.15rem}
+.diab-history figure{margin:0}
+.diab-a1c,.diab-elisa{margin-top:1.25rem}
+.diab-a1c ul{list-style:none;margin:0;padding:0}
+.diab-a1c li{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;color:#d2efea}
+.diab-timeline,.diab-flow{list-style:none;margin:1rem 0 0;padding:0}
+.diab-timeline li{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:.5rem;padding:.55rem 0;border-top:1px solid #447478}
+.diab-timeline li>span,.diab-timeline time{color:#b5f7d6;font-size:.9rem}
+.diab-timeline p{margin:.15rem 0;color:#c1d8e8}
+.diab-flow{display:flex;flex-wrap:wrap;gap:.5rem}
+.diab-flow li{padding:.5rem .75rem;border:1px solid #5a9d91;border-radius:.65rem;color:#d6f2ea;background:#102b39}
+@media(max-width:740px){.diab-hero-visuals .diab-dash{grid-row:1}.diab-history{gap:1.35rem}}

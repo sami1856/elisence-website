@@ -1,0 +1,7 @@
+.intro-page{margin:0;background:radial-gradient(ellipse at 68% 0,#122d51 0,transparent 62%),#060f22;color:#f0f8ff}
+.intro-nav{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;padding-block:.55rem}
+.intro-return{width:min(100% - 2.3rem,67rem);padding-block:1rem}
+.intro-return a{display:inline-flex;align-items:center;min-height:44px}
+.intro-page .home-explainer h1{font-size:clamp(2rem,5.2vw,3.65rem);line-height:1.08;letter-spacing:-.04em;margin:0 0 1rem}
+.intro-page .top-nav{display:flex;flex-wrap:wrap;gap:.65rem}
+.intro-page .top-nav a{display:inline-flex;align-items:center;min-height:44px}

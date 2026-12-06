@@ -1,0 +1,24 @@
+.en-hero{background:radial-gradient(ellipse at 77% 48%,#1b4d4f,#112840 46%,#061325 84%)}
+.en-hero h1{max-width:17ch}.en-hero h1 em{color:#a5f0d4}
+.en-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(1rem,4vw,4rem);padding-top:clamp(2rem,5vw,4.2rem);padding-bottom:clamp(2.5rem,6vw,5rem)}
+.en-grid>div{min-width:0}
+.en-screen{margin:0 auto;max-width:21rem;width:100%}
+.en-screen img{display:block;width:100%;height:auto;border-radius:1.2rem;border:1px solid #77a9ad;box-shadow:0 30px 62px -38px #61dec1}
+.en-screen figcaption,.en-note{color:#c0dce7;margin-top:.7rem}.en-screen figcaption{font-size:.875rem}
+.en-reading,.en-timeline li{border:1px solid #5c918f;border-radius:1rem;background:linear-gradient(145deg,#16404a,#10273a);padding:clamp(.85rem,2vw,1.3rem)}
+.en-reading{margin:1.2rem 0}
+.en-badge{display:inline-block;border:1px solid #82afa7;border-radius:1.2rem;padding:.25rem .58rem;color:#d1f9ec;font-size:.875rem}
+.en-reading h2{font-size:1.15rem;margin:.72rem 0 0}.en-reading h2 span{font-weight:500}
+.en-value{font-size:clamp(1.8rem,4vw,2.45rem);font-weight:760;color:#aaf3dd;margin:.28rem 0}
+.en-reading dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.3rem .74rem;margin:.65rem 0 0;font-size:.9rem;color:#c2dce7}
+.en-reading dd{margin:0}.en-reading dt{font-weight:700}
+#example-day{scroll-margin-top:5rem}
+.en-timeline{list-style:none;margin:1.35rem 0 0;padding:0;display:grid;gap:.65rem;max-width:56rem}
+.en-timeline li{display:grid;grid-template-columns:4.1rem minmax(0,1fr);gap:.65rem}
+.en-timeline time{color:#aaf3dd;font-weight:750}
+.en-timeline h3,.en-timeline summary{font-size:1.08rem;font-weight:750;margin:0}
+.en-timeline summary{cursor:pointer;min-height:44px;align-content:center}
+.en-timeline summary:focus-visible{outline:2px solid #edfff9;outline-offset:2px}
+.en-timeline p{margin:.3rem 0 .55rem;color:#cee3ee}
+.en-note{max-width:67ch}.en-points{margin-top:1.2rem}.en-points a{color:#aaf3dd;text-underline-offset:.2em}
+@media(max-width:730px){.en-grid{grid-template-columns:1fr;align-items:start}.en-screen{max-width:19rem}}

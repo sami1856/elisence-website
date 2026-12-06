@@ -1,0 +1,8 @@
+.medications-hero{background:radial-gradient(ellipse at 76% 68%,#12384d,#0a1b35 48%,#040d1e 80%)}
+.medications-hero h1{max-width:14ch}
+.medicine-record{display:grid;gap:.65rem;padding:0;margin:1.1rem 0 0}
+.medicine-record>div{padding:.7rem .8rem .7rem 1rem;background:#17345380;border-radius:.25rem .7rem .7rem .25rem;border-left:2px solid #75d5bd}
+.medicine-record>div:nth-child(2){border-color:#82caff}.medicine-record>div:nth-child(3){border-color:#bfacf9}
+.medicine-record dt{font-weight:690;color:#f2f8ff}
+.medicine-record dd{margin:0;color:#c4d4e9}
+.medicine-record .event-source{color:#a7cde7;margin-top:.14rem}

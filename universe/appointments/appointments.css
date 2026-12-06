@@ -1,0 +1,30 @@
+.appt-hero{background:radial-gradient(ellipse at 78% 58%,#17355e,#0d203b 47%,#040d1e 81%)}
+.appt-hero h1{max-width:15ch}.appt-hero img{aspect-ratio:3/2;object-fit:cover}
+.appt-intro{max-width:65ch}
+.appt-demo{display:grid;gap:.7rem;margin-top:1.25rem;max-width:52rem}
+.appt-step{padding:0}
+.appt-step summary{cursor:pointer;list-style:none;min-height:4.4rem;display:flex;align-items:center;gap:.8rem;padding:.7rem 1rem;color:#edf6ff}
+.appt-step summary::-webkit-details-marker{display:none}
+.appt-step summary:focus-visible{outline:2px solid #a9e0ff;outline-offset:-2px;border-radius:1rem}
+.appt-step summary::after{content:"+";color:#a9dbff;font-size:1.4rem;margin-left:auto}
+.appt-step[open] summary::after{content:"−"}
+.appt-step strong,.appt-step small{display:block}
+.appt-step small{font-size:.875rem;color:#bdd4eb}
+.appt-number{display:grid;place-items:center;width:2.05rem;height:2.05rem;flex:0 0 2.05rem;border:1px solid #527eb3;border-radius:50%;background:#152e51;color:#b2dbff;font-weight:750}
+.appt-state{margin:0 1rem;padding:1rem 0;border-top:1px solid #365f83}
+.appt-state h3{margin:.4rem 0}.appt-state p:last-child{margin-bottom:0}
+.appt-badge{display:inline-block;border:1px solid #917142;background:#30291e;color:#ffe3a6;padding:.2rem .7rem;border-radius:999px;font-size:.875rem;font-weight:700;margin:0}
+.appt-badge.confirmed{border-color:#488d77;background:#143b36;color:#b6f3d7}
+.appt-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){.appt-two{grid-template-columns:1fr}}
+.appt-spaces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1.2rem}
+.appt-space{border:1px solid #4b8cbe;border-radius:1.1rem;background:linear-gradient(145deg,#173c67,#0e203c);box-shadow:0 14px 30px -19px #289dff;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;padding:.85rem;min-width:0;color:#edf6ff;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+.appt-space:nth-child(2){border-color:#817ed0;background:linear-gradient(145deg,#293761,#151f3f)}
+.appt-space svg{width:1.65rem;height:1.65rem;color:#a6e6ff}
+.appt-space strong{line-height:1.3}.appt-space small{font-size:.875rem;color:#cadaed}
+.appt-space:focus-visible{outline:2px solid #c8ebff;outline-offset:3px;box-shadow:0 14px 33px -13px #48b5ff}
+@media(hover:hover){.appt-space:hover{transform:scale(1.02);box-shadow:0 16px 32px -11px #48b5ff;border-color:#90dcff}}
+@media(prefers-reduced-motion:reduce){.appt-space{transition:none}.appt-space:hover{transform:none}}
+.appt-invitation{padding:clamp(1.2rem,4vw,2.5rem);border-color:#547bb8}
+.appt-invitation h2{font-size:clamp(1.7rem,3.5vw,2.5rem);margin:.35rem 0 .7rem}
+.appt-invitation>p:not(.eyebrow){color:#c5d8ee}

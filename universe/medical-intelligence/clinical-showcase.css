@@ -1,0 +1,13 @@
+.clinical-compare{box-sizing:border-box;padding:clamp(2.6rem,6vw,5rem) 0;background:radial-gradient(ellipse at 48% -20%,#183858,#071326 68%);color:#f1f7ff}
+.clinical-compare>.wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
+.clinical-compare h2{font-size:clamp(1.65rem,4vw,3rem);line-height:1.08;margin:0 0 1.25rem}
+.clinical-compare .eyebrow{color:#9cd7ff;font-size:.875rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.clinical-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.clinical-cards>a,.clinical-cards>article{display:block;box-sizing:border-box;min-width:0;padding:clamp(1.15rem,3vw,1.8rem);border:1px solid #4f80af;border-radius:1rem;background:linear-gradient(150deg,#132e50,#091a31);color:#f0f8ff;text-decoration:none;box-shadow:0 16px 37px -31px #6bb8ff}
+.clinical-cards>a:nth-child(2){border-color:#4c8c86;background:linear-gradient(150deg,#113448,#0a1c31)}
+.clinical-cards>a:hover{border-color:#a4e0ff;box-shadow:0 16px 35px -24px #82caff}
+.clinical-cards>a:focus-visible{outline:2px solid #b9e6ff;outline-offset:4px}
+.clinical-cards span{color:#a6d9ff;font-size:.875rem;font-weight:750;letter-spacing:.07em}
+.clinical-cards h3{margin:.45rem 0;font-size:clamp(1.2rem,2.7vw,1.62rem);line-height:1.2}
+.clinical-cards p{margin:.45rem 0 0;color:#d1e4f7;line-height:1.55;font-size:1rem}
+@media(max-width:640px){.clinical-cards{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#030d1e">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Discover how ELISENCE connects everyday social life, personal health tools and ongoing care.">
+  <title>For People — ELISENCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #030d1e;
+      --w:      #ffffff;
+      --w80:    rgba(255,255,255,0.80);
+      --w60:    rgba(255,255,255,0.60);
+      --w28:    rgba(255,255,255,0.28);
+      --accent: #00d4ff;
+    }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--w);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    #stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+    /* ── Navigation ── */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      display: flex; align-items: center;
+      padding-top:    max(14px, env(safe-area-inset-top));
+      padding-bottom: 14px;
+      padding-left:   max(28px, env(safe-area-inset-left));
+      padding-right:  max(28px, env(safe-area-inset-right));
+      background: linear-gradient(to bottom, rgba(3,13,30,0.94) 0%, rgba(3,13,30,0) 100%);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--w); }
+    .nav-brand:focus-visible { outline: 2px solid rgba(0,180,255,0.70); outline-offset: 6px; border-radius: 4px; }
+    .nav-emblem { width: 28px; height: 28px; object-fit: contain; mix-blend-mode: screen; }
+    .nav-wordmark { font-size: 13px; font-weight: 700; letter-spacing: 0.20em; text-transform: uppercase; }
+
+    /* ══════════════════════════════════════════════════════════
+       CINEMATIC HERO — D016 CORRECTED
+    ══════════════════════════════════════════════════════════ */
+    .hero-cinematic {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      animation: hero-reveal 0.80s ease-out both;
+      overflow: hidden;
+    }
+
+    /* Desktop: enforce single viewport */
+    @media (min-width: 768px) {
+      .hero-cinematic {
+        height: 100dvh;
+        min-height: 600px;
+        max-height: 960px;
+      }
+    }
+
+    @keyframes hero-reveal { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ── Earth horizon (absolute, bottom of section) ── */
+    .earth-scene {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 55%;
+      pointer-events: none;
+      z-index: 1;
+      /* boost visibility — overflow allows SVG to bleed into viewport safely */
+      overflow: visible;
+    }
+    .earth-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── Nebula ambient + Earth atmosphere base ── */
+    .hero-cinematic::before {
+      content: '';
+      position: absolute;
+      top: 10%; left: 30%; right: 0;
+      height: 60%;
+      background: radial-gradient(ellipse at 60% 40%, rgba(0,80,220,0.08) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    /* Earth atmosphere gradient baked into the hero background */
+    .hero-cinematic::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 52%;
+      background:
+        radial-gradient(ellipse 100% 55% at 50% 100%,
+          rgba(10,80,220,0.70) 0%,
+          rgba(5,45,160,0.42) 25%,
+          rgba(2,20,80,0.18) 55%,
+          transparent 80%),
+        radial-gradient(ellipse 60% 45% at 70% 100%,
+          rgba(0,180,255,0.35) 0%,
+          transparent 70%),
+        radial-gradient(ellipse 50% 40% at 20% 100%,
+          rgba(10,60,180,0.28) 0%,
+          transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── Hero inner layout ── */
+    .hero-inner {
+      position: relative; z-index: 2;
+      width: 100%; max-width: 1240px;
+      margin-inline: auto;
+      padding-top:    max(80px, env(safe-area-inset-top) + 60px);
+      padding-bottom: max(32px, env(safe-area-inset-bottom) + 16px);
+      padding-left:   max(28px, env(safe-area-inset-left));
+      padding-right:  max(28px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+      /* fill section height on desktop */
+    }
+
+    @media (min-width: 768px) {
+      .hero-inner {
+        height: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 0;
+        padding-top: max(72px, env(safe-area-inset-top) + 52px);
+        padding-bottom: max(28px, env(safe-area-inset-bottom) + 12px);
+      }
+    }
+
+    /* ── Left column ── */
+    .hero-left {
+      flex: 0 0 auto;
+      width: 100%;
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    @media (min-width: 768px) {
+      .hero-left {
+        width: clamp(300px, 42%, 500px);
+        text-align: left;
+        align-items: flex-start;
+        padding-right: 24px;
+      }
+    }
+
+    .hero-eyebrow {
+      font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::after {
+      content: '';
+      display: block;
+      width: 36px; height: 1px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    @media (max-width: 767px) {
+      .hero-eyebrow { justify-content: center; }
+      .hero-eyebrow::after { display: none; }
+    }
+
+    .hero-h1 {
+      font-size: clamp(28px, 5.6vw, 68px);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.030em;
+      color: var(--w);
+      margin-bottom: 20px;
+    }
+    .hero-h1-line2 {
+      display: block;
+      background: linear-gradient(90deg, #00d4ff 0%, #40bfff 50%, #80d8ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-copy {
+      font-size: clamp(13px, 1.6vw, 16px);
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--w80);
+      max-width: 420px;
+      margin-bottom: 30px;
+    }
+
+    /* ── CTAs ── */
+    .hero-actions {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    @media (min-width: 768px) { .hero-actions { justify-content: flex-start; } }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px;
+      background: linear-gradient(135deg, #0068e1 0%, #004ec8 100%);
+      color: #fff; font-size: 13.5px; font-weight: 600; letter-spacing: 0.03em;
+      border-radius: 100px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 22px rgba(0,100,230,0.42), 0 0 0 1px rgba(0,150,255,0.30);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      font-family: inherit;
+    }
+    .btn-primary::before { content: '▶'; font-size: 9px; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,120,255,0.56), 0 0 0 1px rgba(0,180,255,0.46);
+    }
+    .btn-primary:focus-visible { outline: 2px solid rgba(0,200,255,0.80); outline-offset: 3px; border-radius: 100px; }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 12px 22px;
+      background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.88);
+      font-size: 13.5px; font-weight: 500; letter-spacing: 0.02em;
+      border-radius: 100px; text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.18); cursor: pointer; font-family: inherit;
+      transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.32);
+      transform: translateY(-1px);
+    }
+    .btn-secondary:focus-visible { outline: 2px solid rgba(0,200,255,0.80); outline-offset: 3px; border-radius: 100px; }
+
+    /* ── Feature chips ── */
+    .feature-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      width: 100%; max-width: 340px;
+    }
+    @media (max-width: 767px) { .feature-grid { max-width: 300px; } }
+
+    .feature-chip {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 12px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.68);
+    }
+    .fci {
+      width: 26px; height: 26px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 7px;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       RIGHT COLUMN — 3D PHONE + ORBIT
+    ══════════════════════════════════════════════════════════ */
+    .hero-right {
+      flex: 1 1 auto;
+      display: flex; align-items: center; justify-content: center;
+      width: 100%;
+    }
+
+    /* Phone scene: contains orbit SVGs and phone with explicit height */
+    .phone-scene {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      /* Height sized to phone + orbit margin (orbit extends ~15% above/below phone center) */
+      height: clamp(360px, calc(100dvh - 180px), 580px);
+      width: clamp(260px, 42vw, 520px);
+    }
+
+    @media (max-width: 767px) {
+      .phone-scene {
+        height: clamp(300px, 70vw, 420px);
+        width: clamp(200px, 55vw, 300px);
+      }
+    }
+
+    /* Orbit back arc — painted BEHIND the phone */
+    .orbit-back {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 1; overflow: visible;
+      pointer-events: none;
+    }
+
+    /* Phone 3D wrapper */
+    .phone-3d-wrapper {
+      position: relative;
+      display: inline-block;
+      z-index: 2;
+      transform-style: preserve-3d;
+      /* rotateY(10deg) = right side forward; rotateZ(10deg) = clockwise tilt */
+      transform: perspective(1000px) rotateY(10deg) rotateX(-2deg) rotateZ(10deg);
+      animation: phone-float 7s ease-in-out infinite;
+      filter: drop-shadow(16px 24px 60px rgba(0,0,0,0.85))
+              drop-shadow(-6px 0 28px rgba(0,100,255,0.35));
+    }
+
+    @keyframes phone-float {
+      0%,100% {
+        transform: perspective(1000px) rotateY(10deg) rotateX(-2deg) rotateZ(10deg) translateY(0);
+      }
+      50% {
+        transform: perspective(1000px) rotateY(10deg) rotateX(-2deg) rotateZ(10deg) translateY(-11px);
+      }
+    }
+
+    /* Front face — the screen */
+    .phone-face {
+      position: relative;
+      /* Height scales with viewport, clamped for single-viewport fit */
+      height: clamp(300px, calc(100dvh - 240px), 480px);
+      aspect-ratio: 390 / 844;
+      background: #05080f;
+      border-radius: clamp(32px, 4.8vw, 46px);
+      /* Metallic frame */
+      border: 2.5px solid rgba(190,210,255,0.28);
+      overflow: hidden;
+      /* Blue rim lighting: backlight from left/bottom-left */
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.05),
+        /* Left rim: blue backlight */
+        -10px 2px 36px rgba(0,110,255,0.52),
+        -5px 0 18px rgba(0,170,255,0.32),
+        /* Bottom rim glow */
+        0 10px 28px rgba(0,80,210,0.28),
+        /* Right side fill shadow */
+        8px 4px 20px rgba(0,0,0,0.60);
+    }
+
+    /* Metallic frame top-left highlight */
+    .phone-face::before {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(145deg,
+        rgba(255,255,255,0.20) 0%,
+        rgba(255,255,255,0.08) 10%,
+        transparent 28%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Screen glass reflection */
+    .phone-face::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(130deg,
+        rgba(255,255,255,0.08) 0%,
+        rgba(255,255,255,0.03) 18%,
+        transparent 38%,
+        transparent 72%,
+        rgba(0,0,0,0.10) 100%);
+      pointer-events: none;
+      z-index: 9;
+    }
+
+    .phone-screen {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+      display: block; border-radius: inherit;
+    }
+
+    /* ── RIGHT side thickness (visible because rotateY is positive) ── */
+    .phone-side-right {
+      position: absolute;
+      /* extends to the right of the front face */
+      left: calc(100% - 1px);
+      top: 2%; height: 96%;
+      width: 18px;
+      /* transforms relative to parent's 3D space */
+      transform-origin: left center;
+      transform: rotateY(90deg);
+      background: linear-gradient(to right,
+        rgba(30,40,80,0.90) 0%,     /* dark inner edge */
+        rgba(80,100,165,0.95) 40%,  /* metallic mid */
+        rgba(150,175,230,1.00) 72%, /* bright catch-light */
+        rgba(100,125,195,0.90) 100%);
+      border-radius: 0 7px 7px 0;
+    }
+
+    /* ── BOTTOM thickness ── */
+    .phone-side-bottom {
+      position: absolute;
+      top: calc(100% - 1px); left: 3%; width: 94%;
+      height: 16px;
+      transform-origin: top center;
+      transform: rotateX(90deg);
+      background: linear-gradient(to bottom,
+        rgba(30,42,85,0.92) 0%,
+        rgba(90,110,175,0.90) 55%,
+        rgba(55,70,135,0.80) 100%);
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* Orbit front arc — painted IN FRONT of phone */
+    .orbit-front {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 3; overflow: visible;
+      pointer-events: none;
+    }
+
+  </style>
+  <link rel="stylesheet" href="./review.css">
+<link rel="stylesheet" href="/review-nav.css"></head>
+<body>
+
+  <a class="review-skip" href="#main-content">Skip to content</a>
+
+  <nav class="nav" role="navigation" aria-label="Main">
+    <a href="/" class="nav-brand" aria-label="ELISENCE — return to homepage">
+      <img src="./media/emblem.png" class="nav-emblem" alt="" width="28" height="28">
+      <span class="nav-wordmark">ELISENCE</span>
+    </a>
+    <div class="assembly-people-nav"><a href="/universe/">Universe</a><a href="/for-institutions/">For Institutions</a></div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ══ CINEMATIC HERO — D016 ══ -->
+    <section class="hero-cinematic" aria-labelledby="fp-heading">
+
+      <!-- Earth horizon: luminous curved arc at the bottom of the section -->
+      <div class="earth-scene" aria-hidden="true">
+        <svg class="earth-svg" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Atmospheric fill — saturated blue glow -->
+            <radialGradient id="atm-fill" cx="50%" cy="100%" r="78%" gradientUnits="objectBoundingBox">
+              <stop offset="0%"   stop-color="#1a6fff" stop-opacity="0.85"/>
+              <stop offset="20%"  stop-color="#0d44cc" stop-opacity="0.65"/>
+              <stop offset="45%"  stop-color="#061e77" stop-opacity="0.38"/>
+              <stop offset="72%"  stop-color="#020c40" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#030d1e" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Right-side terminator glow (sunrise cyan) -->
+            <radialGradient id="sunrise-g" cx="68%" cy="100%" r="48%" gradientUnits="objectBoundingBox">
+              <stop offset="0%"   stop-color="#00eeff" stop-opacity="0.65"/>
+              <stop offset="28%"  stop-color="#0099dd" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+            </radialGradient>
+            <!-- Left warm area (city lights) -->
+            <radialGradient id="city-g" cx="24%" cy="100%" r="40%" gradientUnits="objectBoundingBox">
+              <stop offset="0%"   stop-color="#2255ff" stop-opacity="0.44"/>
+              <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+            </radialGradient>
+            <!-- LIMB GLOW — strong blur behind + sharp line in front -->
+            <filter id="limb-glow" x="-5%" y="-400%" width="110%" height="1000%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <!-- Broad atmosphere haze -->
+            <filter id="atm-soft" x="-5%" y="-20%" width="110%" height="140%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="24"/>
+            </filter>
+            <!-- Medium atmosphere band -->
+            <filter id="atm-mid" x="-5%" y="-30%" width="110%" height="160%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="12"/>
+            </filter>
+          </defs>
+
+          <!-- Earth disk body — covers bottom of scene -->
+          <ellipse cx="720" cy="380" rx="1050" ry="310" fill="#030d1e"/>
+
+          <!-- Broad atmospheric halo (very blurry) -->
+          <ellipse cx="720" cy="380" rx="1080" ry="360"
+            fill="none" stroke="rgba(20,110,255,0.65)" stroke-width="90"
+            filter="url(#atm-soft)"/>
+
+          <!-- Atmospheric fill gradients -->
+          <ellipse cx="720" cy="380" rx="1100" ry="370" fill="url(#atm-fill)"/>
+          <ellipse cx="1040" cy="380" rx="680" ry="310" fill="url(#sunrise-g)"/>
+          <ellipse cx="300" cy="380" rx="560" ry="260" fill="url(#city-g)"/>
+
+          <!-- Medium atmosphere band just above limb -->
+          <ellipse cx="720" cy="380" rx="1020" ry="292"
+            fill="none" stroke="rgba(60,180,255,0.65)" stroke-width="20"
+            filter="url(#atm-mid)"/>
+
+          <!-- Thin bright atmosphere layer -->
+          <ellipse cx="720" cy="380" rx="1006" ry="276"
+            fill="none" stroke="rgba(100,215,255,0.55)" stroke-width="7"
+            filter="url(#atm-mid)"/>
+
+          <!-- PRIMARY LIMB — bright glowing horizon arc -->
+          <ellipse cx="720" cy="380" rx="998" ry="268"
+            fill="none"
+            stroke="rgba(120,220,255,0.95)"
+            stroke-width="3.5"
+            filter="url(#limb-glow)"/>
+
+          <!-- Inner bright specullar highlight -->
+          <ellipse cx="720" cy="380" rx="994" ry="264"
+            fill="none"
+            stroke="rgba(220,248,255,0.80)"
+            stroke-width="1.8"/>
+        </svg>
+      </div>
+
+      <div class="hero-inner">
+
+        <!-- ── Left column ── -->
+        <div class="hero-left">
+          <p class="hero-eyebrow" aria-hidden="true">For People</p>
+
+          <h1 class="hero-h1" id="fp-heading">
+            Life, shared.<br>
+            <span class="hero-h1-line2">Health, connected.</span>
+          </h1>
+
+          <p class="hero-copy">
+            ELIS brings social connection, communication and everyday wellbeing
+            together within the wider ELISENCE ecosystem.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#connect-chat" class="btn-primary">Discover ELIS</a>
+            <a href="#ecosystem" class="btn-secondary">Explore the Ecosystem</a>
+            <a href="/universe/" class="btn-secondary">ELISENCE Universe</a>
+          </div>
+
+          <div class="feature-grid" aria-label="Explore For People">
+            <a class="feature-chip" href="#connect-chat">
+              <div class="fci" style="background:rgba(165,100,255,0.14)">
+                <svg width="15" height="13" viewBox="0 0 15 13" fill="none" aria-hidden="true">
+                  <path d="M1.5 0.5h12c.3 0 .5.2.5.5v7c0 .3-.2.5-.5.5H4.5L1 12.5V1c0-.3.2-.5.5-.5z"
+                        stroke="rgba(200,160,255,0.85)" stroke-width="1.2" fill="rgba(165,100,255,0.10)"/>
+                </svg>
+              </div>Connect &amp; Chat</a>
+            <a class="feature-chip" href="#share-inspire">
+              <div class="fci" style="background:rgba(255,190,30,0.12)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                  <circle cx="11.5" cy="3" r="2"   stroke="rgba(255,205,80,0.85)" stroke-width="1.2"/>
+                  <circle cx="11.5" cy="12" r="2"  stroke="rgba(255,205,80,0.85)" stroke-width="1.2"/>
+                  <circle cx="3"    cy="7.5" r="2" stroke="rgba(255,205,80,0.85)" stroke-width="1.2"/>
+                  <line x1="4.9" y1="6.7" x2="9.6" y2="4.1" stroke="rgba(255,205,80,0.50)" stroke-width="1"/>
+                  <line x1="4.9" y1="8.3" x2="9.6" y2="10.9" stroke="rgba(255,205,80,0.50)" stroke-width="1"/>
+                </svg>
+              </div>Share &amp; Inspire</a>
+            <a class="feature-chip" href="#care-manage">
+              <div class="fci" style="background:rgba(255,80,120,0.11)">
+                <svg width="15" height="14" viewBox="0 0 15 14" fill="none" aria-hidden="true">
+                  <path d="M7.5 12.8S1.5 9 1.5 4.8A3.2 3.2 0 0 1 7.5 3a3.2 3.2 0 0 1 6 1.8c0 4.2-6 8-6 8z"
+                        stroke="rgba(255,110,145,0.85)" stroke-width="1.2" fill="rgba(255,80,120,0.10)"/>
+                </svg>
+              </div>Care &amp; Manage</a>
+            <a class="feature-chip" href="#live-healthier">
+              <div class="fci" style="background:rgba(0,210,160,0.11)">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                  <circle cx="7.5" cy="7.5" r="6" stroke="rgba(0,210,160,0.80)" stroke-width="1.2"/>
+                  <path d="M4.5 8.2c.8-1.8 1.8-2.7 3-2.7s2.2.9 3 2.7"
+                        stroke="rgba(0,210,160,0.65)" stroke-width="1.1" stroke-linecap="round"/>
+                  <circle cx="7.5" cy="6" r="0.9" fill="rgba(0,210,160,0.80)"/>
+                </svg>
+              </div>Live Healthier</a>
+          </div>
+        </div><!-- /.hero-left -->
+
+        <!-- ── Right column: 3D phone with orbital ring ── -->
+        <div class="hero-right">
+          <div class="phone-scene">
+
+            <!-- ORBIT BACK — lower arc, behind the phone (z=1) -->
+            <svg class="orbit-back" viewBox="0 0 100 100" preserveAspectRatio="none"
+                 xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="orb-grad-b" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(0,100,255,0.35)"/>
+                  <stop offset="30%"  stop-color="rgba(0,165,255,0.72)"/>
+                  <stop offset="50%"  stop-color="rgba(80,215,255,0.90)"/>
+                  <stop offset="70%"  stop-color="rgba(0,165,255,0.72)"/>
+                  <stop offset="100%" stop-color="rgba(0,100,255,0.35)"/>
+                </linearGradient>
+                <filter id="og-b" x="-20%" y="-120%" width="140%" height="340%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="1.6" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <clipPath id="clip-lower">
+                  <rect x="-10" y="49" width="120" height="60"/>
+                </clipPath>
+              </defs>
+              <!-- Lower arc (behind phone) -->
+              <ellipse cx="50" cy="50" rx="46" ry="12"
+                fill="none"
+                stroke="url(#orb-grad-b)"
+                stroke-width="2.0"
+                clip-path="url(#clip-lower)"
+                filter="url(#og-b)"
+                transform="rotate(-10, 50, 50)"/>
+            </svg>
+
+            <!-- PHONE 3D — z=2 -->
+            <div class="phone-3d-wrapper">
+              <div class="phone-face">
+                <img src="./media/elis-home.jpeg"
+                     class="phone-screen"
+                     alt="ELISENCE Home — your Elisence feed showing connections, Pulse, achievements and ELISENCE Universe">
+              </div>
+              <!-- Right side metallic face (visible due to rotateY positive) -->
+              <div class="phone-side-right" aria-hidden="true"></div>
+              <!-- Bottom metallic face -->
+              <div class="phone-side-bottom" aria-hidden="true"></div>
+            </div>
+
+            <!-- ORBIT FRONT — upper arc, in front of phone (z=3) -->
+            <svg class="orbit-front" viewBox="0 0 100 100" preserveAspectRatio="none"
+                 xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="orb-grad-f" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(0,100,255,0.35)"/>
+                  <stop offset="30%"  stop-color="rgba(0,165,255,0.72)"/>
+                  <stop offset="50%"  stop-color="rgba(80,215,255,0.90)"/>
+                  <stop offset="70%"  stop-color="rgba(0,165,255,0.72)"/>
+                  <stop offset="100%" stop-color="rgba(0,100,255,0.35)"/>
+                </linearGradient>
+                <filter id="og-f" x="-20%" y="-120%" width="140%" height="340%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="2.4" result="b"/>
+                  <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <clipPath id="clip-upper">
+                  <rect x="-10" y="-10" width="120" height="62"/>
+                </clipPath>
+                <!-- Path for particle motion -->
+                <path id="orbit-path"
+                  d="M 4,50 A 46,12 10 1 1 96,50 A 46,12 10 1 1 4,50"
+                  fill="none"/>
+              </defs>
+              <!-- Upper arc (in front of phone) -->
+              <ellipse cx="50" cy="50" rx="46" ry="12"
+                fill="none"
+                stroke="url(#orb-grad-f)"
+                stroke-width="2.0"
+                clip-path="url(#clip-upper)"
+                filter="url(#og-f)"
+                transform="rotate(-10, 50, 50)"/>
+              <!-- Orbit particles — restrained, 2 dots -->
+              <circle cx="24" cy="60" r="1.8" fill="rgba(180,235,255,0.95)" filter="url(#og-f)">
+                
+              </circle>
+              <circle cx="82" cy="43" r="1.2" fill="rgba(140,210,255,0.70)" filter="url(#og-f)">
+                
+              </circle>
+            </svg>
+
+          </div><!-- /.phone-scene -->
+        </div><!-- /.hero-right -->
+
+      </div><!-- /.hero-inner -->
+    </section>
+
+
+    <div class="review-chapters">
+      <section id="connect-chat" class="review-chapter" aria-labelledby="connect-title">
+        <div class="review-inner review-grid">
+          <div>
+            <p class="review-kicker">Connect &amp; Chat</p>
+            <h2 id="connect-title">Stay close, even on ordinary days.</h2>
+            <p>ELIS is the social side of ELISENCE. Message someone, catch up with a call or see what your friends are sharing. It gives you a reason to open ELISENCE even when your health isn't on your mind.</p>
+            <a class="btn-secondary" style="margin-top:1.1rem" href="/elis/">Explore ELIS</a>
+          </div>
+          <figure class="review-photo review-elis-overview"><img src="./media/elis-social-overview.webp" width="1122" height="1402" loading="lazy" decoding="async" alt="ELIS, the social side of ELISENCE: posts and stories, profiles and connections, comments and reactions, messages and calls, achievements, and family profiles."></figure>
+        </div>
+      </section>
+      <section id="share-inspire" class="review-chapter" aria-labelledby="share-title">
+        <div class="review-inner review-grid review-image-first">
+          <figure class="review-photo"><img src="./media/elisence-media-channel.jpg" width="1536" height="864" loading="lazy" decoding="async" style="aspect-ratio:auto;object-fit:contain" alt="ELISENCE Media channel preview featuring a My first 5K video, viewer comments, and controls to like, comment or share to ELIS."></figure>
+          <div>
+            <p class="review-kicker">Share &amp; Inspire</p>
+            <h2 id="share-title">Give the moments you share a home.</h2>
+            <p>With ELISENCE Media, each person can have their own channel to create and share videos. Sharing a clip with your community is separate from sharing a prescription, a result or another health record. You choose what health information to share and with whom.</p>
+          </div>
+        </div>
+      </section>
+      <section id="care-manage" class="review-chapter" aria-labelledby="care-title">
+        <div class="review-inner">
+          <div class="review-grid">
+            <div>
+              <p class="review-kicker">Care &amp; Manage</p>
+              <h2 id="care-title">Keep your care story together.</h2>
+              <p>A visit doesn't begin or end at the appointment. ELISENCE is designed to connect what happens before, during and after, so you don't have to piece it together across different apps.</p>
+            </div>
+            <figure class="review-photo"><img src="./media/care-visit-journey.jpg" width="2048" height="1117" loading="lazy" decoding="async" style="aspect-ratio:auto;object-fit:contain" alt="Illustrated care journey: prepare questions and observations before a visit, meet a clinician and record the visit with consent, then keep prescriptions, test results and follow-up together and choose what to share."></figure>
+          </div>
+          <ol class="review-journey" aria-label="Illustrative care journey">
+            <li><strong>Before the visit</strong><p>Bring your questions and recent observations together. The person or their clinician can request an appointment.</p></li>
+            <li><strong>At the visit</strong><p>Meet in person, by phone or by video. Where consent is given, keep a written record in Documents.</p></li>
+            <li><strong>After the visit</strong><p>Keep prescriptions, blood results and follow-up information together. Choose what to share and with whom.</p></li>
+          </ol>
+          <p class="review-note">Illustrative journey. Services and availability depend on the care setting.</p>
+        </div>
+      </section>
+      <section id="live-healthier" class="review-chapter review-last" aria-labelledby="health-title">
+        <div class="review-inner">
+          <p class="review-kicker">Live Healthier</p>
+          <h2 id="health-title">See the bigger picture over time.</h2>
+          <p>Food, activity, medicines and test results tell different parts of your story. ELISA is your personal AI assistant, designed to help make sense of the information it has permission to use, such as comparing results from different visits.</p>
+          <a class="btn-secondary" style="margin-top:1.05rem" href="/elisa/">Meet ELISA</a>
+          <div id="ecosystem" class="review-ecosystem" aria-labelledby="ecosystem-title">
+            <p class="review-kicker">Explore the Ecosystem</p>
+            <h3 id="ecosystem-title">Connected tools, not separate apps.</h3>
+            <ul class="review-tools">
+              <li><strong>Diabetes</strong><span>Sensor-connected glucose tracking is the first health module planned for release.</span></li>
+              <li><strong>Food, nutrition &amp; weight</strong><span>Explore how meals, hydration and weight trends fit into everyday health.</span></li>
+              <li><strong>Women &amp; Women+</strong><span>Dedicated areas for women's health and wellbeing.</span></li>
+              <li><strong>Blood &amp; medical records</strong><span>Bring test results, medicines and documents into a view you can revisit over time.</span></li>
+            </ul>
+            <a class="btn-secondary" style="margin-top:1rem" href="/universe/">Open the Universe map</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="review-footer"><span>ELISENCE · For People</span><a href="#main-content">Back to top</a><nav class="review-site-links" aria-label="Company links"><a href="/for-institutions/#about">About Us</a><a href="/for-institutions/#video">Video</a><a href="/for-institutions/#contact">Contact Us</a><a href="/for-institutions/">For Institutions</a></nav></footer>
+</body>
+</html>
+

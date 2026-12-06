@@ -1,0 +1,5 @@
+.review-site-links{display:flex;gap:.5rem .7rem;flex-wrap:wrap;align-items:center}
+.review-site-links a{color:#dcecff;font-size:.875rem;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid #365d89;border-radius:999px;padding:.4rem .85rem;background:#0a1d37;white-space:nowrap}
+.review-site-links a:hover{border-color:#74caff;box-shadow:0 5px 16px -7px #298cff;color:#fff}
+.review-site-links a:focus-visible{outline:2px solid #a9e0ff;outline-offset:3px}
+.review-route-actions{margin-bottom:1rem}

@@ -1,0 +1,18 @@
+.gp-hero{background:radial-gradient(ellipse at 78% 68%,#193e4b,#0d2138 45%,#040d1e 81%)}
+.gp-intro{max-width:65ch}
+.gp-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1.25rem 0 0;align-items:start}
+.gp-card{padding:0;min-width:0}
+.gp-card summary{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding:1rem 1.25rem;min-height:72px;cursor:pointer;list-style:none;color:#edf6ff}
+.gp-card summary::-webkit-details-marker{display:none}
+.gp-card summary::after{content:"+";color:#8fe8c7;font-size:1.35rem}.gp-card[open] summary::after{content:"−"}
+.gp-card summary:focus-visible{outline:2px solid #a9e0ff;outline-offset:-2px;border-radius:1rem}
+.gp-card summary strong{display:block;font-size:1.25rem}.gp-card summary small{display:block;color:#b9cee2;font-size:.875rem}
+.gp-details{padding:1rem 0 1.15rem;margin:0 1.25rem;border-top:1px solid #365f83}
+.gp-state{display:inline-block;border:1px solid #449f86;background:#153f3d;color:#bcf1de;padding:.25rem .68rem;border-radius:999px;font-weight:650;font-size:.875rem;margin-top:.65rem}
+@media(max-width:650px){.gp-samples{grid-template-columns:1fr}}
+.gp-hero h1{max-width:14ch}
+.gp-hero .journey-figure img{aspect-ratio:3/2;object-fit:cover}
+.gp-details p{margin:0 0 .7rem}.gp-details p:last-child{margin-bottom:0}
+.gp-state.planned{border-color:#847044;background:#252526;color:#ffe2a4}
+.gp-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:650px){.gp-links{grid-template-columns:1fr}}

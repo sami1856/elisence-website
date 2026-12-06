@@ -1,0 +1,20 @@
+.documents-hero{background:radial-gradient(ellipse at 77% 65%,#19356c,#0a1b35 48%,#040d1e 80%)}
+.documents-hero h1{max-width:15ch}
+.file-meta{display:grid;gap:.6rem;margin:1.1rem 0 1rem}
+.file-meta div{padding:.55rem .8rem;border-radius:.65rem;background:#18365780;border-left:2px solid #89bfff}
+.file-meta div+div{border-color:#93dbcf}
+.file-meta dt{font-weight:690;color:#eaf5ff}
+.file-meta dd{margin:0;color:#c4d5e9}
+.sample-file{border:1px solid #466f99;border-radius:.75rem;background:#142b48}
+.sample-file summary{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:48px;padding:.62rem .8rem;cursor:pointer;font-weight:660;list-style:none;color:#dcefff}
+.sample-file summary::-webkit-details-marker{display:none}
+.sample-file summary::after{content:"+";color:#9ed9ff;font-size:1.16rem}
+.sample-file[open] summary::after{content:"−"}
+.sample-file summary:focus-visible,.filing-demo button:focus-visible{outline:2px solid #a9e0ff;outline-offset:2px;border-radius:.65rem}
+.letter{margin:0 .75rem .75rem;padding:.85rem 1rem;background:#e5e5e3;color:#162b42;border-radius:.48rem}
+.letter p{margin:.2rem 0 0;color:#233951;font-size:.96rem}.letter p+p{margin-top:.65rem}
+.filing-demo{margin-top:.9rem;padding-top:.8rem;border-top:1px solid #345475}
+.filing-demo .actions{margin-top:.55rem}
+.filing-demo button{cursor:pointer;font-family:inherit}
+.filing-demo button[hidden]{display:none}
+.filing-demo .note{margin-top:.55rem}

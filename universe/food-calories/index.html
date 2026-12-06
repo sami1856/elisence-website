@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#050e1e"><meta name="description" content="Explore ELISENCE Food Calories: see what a meal photo suggests, review the portions and understand your daily totals."><title>Food Calories | ELISENCE Universe</title><link rel="stylesheet" href="/for-institutions/institutions.css"><link rel="stylesheet" href="/universe/medical-journey/journey.css"><link rel="stylesheet" href="/universe/medical-intelligence/intelligence.css"><link rel="stylesheet" href="./food.css"></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-inner"><a class="brand" href="/" aria-label="ELISENCE home"><img src="/for-people/media/emblem.png" alt="" width="30" height="30">ELISENCE</a><nav class="top-nav" aria-label="Main navigation"><a href="/for-people/">For People</a><a href="/for-institutions/">For Institutions</a><a href="/universe/" aria-current="true">Universe</a><a class="pill" href="/for-institutions/#contact">Contact Us</a></nav></div></header>
+<main id="main"><div class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="/universe/">Universe</a><span aria-hidden="true">/</span><a href="/universe/nutrition-metabolism/#map">Nutrition &amp; Metabolism</a><span aria-hidden="true">/</span><span aria-current="page">Food Calories</span></nav></div><section class="hero journey-hero mi-hero food-hero"><div class="wrap hero-grid"><div>
+<p class="eyebrow">Food Calories · Meal Diary</p>
+<h1>From a meal photo <em>to your daily total.</em></h1>
+<p class="lead">Take or upload a picture. Food Calories is designed to suggest what’s on the plate and estimate each portion. Review the foods and weights, then see the calories for each item and for the whole meal before adding it to your diary.</p>
+<div class="actions"><a href="#example" class="pill primary">Try the sample meal</a><a href="/universe/nutrition-metabolism/#map" class="pill">Back to Universe</a></div></div>
+<figure class="food-photo">
+  <img src="./media/meal-photo-capture.webp" width="1200" height="800" fetchpriority="high" alt="An adult in a sunlit kitchen takes a phone photo of chicken, potatoes, tomato ketchup and a banana.">
+  <div class="food-scan-card">
+    <div class="food-scan-heading"><strong>Suggested foods</strong><span>Sample scan</span></div>
+    <table aria-label="Illustrative foods with estimated weights and calories">
+      <thead><tr><th scope="col">Food</th><th scope="col">Est. weight</th><th scope="col">Est. kcal</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Chicken</th><td>120 g</td><td>200</td></tr>
+        <tr><th scope="row">Potatoes</th><td>180 g</td><td>160</td></tr>
+        <tr><th scope="row">Tomato ketchup</th><td>30 g</td><td>40</td></tr>
+        <tr><th scope="row">Banana</th><td>110 g</td><td>100</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row" colspan="2">Estimated total</th><td>500 kcal</td></tr></tfoot>
+    </table>
+    <a href="#example">Try reviewing the portions</a>
+  </div>
+  <figcaption>From photo to suggested foods and portions. Example only.</figcaption>
+</figure>
+</div></section>
+<section class="section alt" id="example" aria-labelledby="example-title"><div class="wrap">
+<p class="eyebrow">An interactive example</p><h2 id="example-title">See what happens when you change a portion.</h2>
+<p class="clinical-lead">This walkthrough uses a fixed sample photo and fictional numbers. Try a smaller portion of sauce, then add lunch and dinner to see the daily total change. Nothing is uploaded or saved outside this page.</p>
+<div class="food-grid">
+<article class="clinical-workbench food-card" aria-labelledby="review-title"><div class="workbench-top"><strong>Review the photo</strong><span>Sample lunch</span></div>
+<h3 id="review-title">Check the four foods</h3>
+<table class="food-table"><thead><tr><th scope="col">Suggested food</th><th scope="col">Est. portion</th><th scope="col">Est. kcal</th></tr></thead><tbody>
+<tr><th scope="row">Chicken</th><td>120 g</td><td>200</td></tr>
+<tr><th scope="row">Potatoes</th><td>180 g</td><td>160</td></tr>
+<tr><th scope="row">Tomato ketchup</th><td><label class="sr-only" for="sauce">Tomato ketchup portion</label><select id="sauce"><option value="30">30 g</option><option value="15">15 g</option></select></td><td id="sauce-kcal">40</td></tr>
+<tr><th scope="row">Banana</th><td>110 g</td><td>100</td></tr></tbody></table>
+<div class="food-total" aria-live="polite"><span>Estimated lunch total</span><strong><span id="lunch-preview">500</span> kcal</strong></div>
+<button class="pill primary food-action" type="button" id="save-lunch">Add sample lunch</button>
+<p class="food-note" id="lunch-note">Review the portion before adding it.</p></article>
+<article class="clinical-workbench food-card" aria-labelledby="intake-title"><div class="workbench-top"><strong>Today’s Intake</strong><span>Fictional adult example</span></div>
+<h3 id="intake-title">Compare the log with the daily goal</h3>
+<dl class="food-kpis"><div><dt>Example goal</dt><dd>2,000 kcal</dd></div><div><dt>Logged</dt><dd id="food-logged">720 kcal</dd></div><div><dt id="food-balance-label">Remaining</dt><dd id="food-balance">1,280 kcal</dd></div></dl>
+<div class="food-meter" id="food-meter" role="meter" aria-label="Logged energy as a percentage of the example goal" aria-valuemin="0" aria-valuemax="120" aria-valuenow="36"><span id="food-fill" style="width:30%"></span><i aria-hidden="true"></i></div>
+<div class="food-key"><span>Logged meals</span><span>│ Daily goal</span></div>
+<ol class="food-events"><li><span>Breakfast</span><strong>720 kcal</strong></li><li><span>Lunch</span><strong id="food-lunch">Not added</strong></li><li><span>Dinner</span><strong id="food-dinner">Not added</strong></li></ol>
+<div class="actions"><button class="pill primary food-action" type="button" id="save-dinner" disabled>Add sample dinner</button><button class="pill food-action" type="button" id="reset-food">Reset example</button></div>
+<p class="food-note">Sample dinner: 830 kcal. Activity can be logged separately; it doesn’t erase a meal.</p>
+<p class="sr-only" id="food-status" role="status">Breakfast logged: 720 kcal.</p>
+<noscript><p>The interactive example needs JavaScript. Sample arithmetic: 720 + 500 + 830 = 2,050 kcal, or 50 above the illustrated goal.</p></noscript>
+</article>
+</div></div></section>
+<section class="section" aria-labelledby="more-title"><div class="wrap"><p class="eyebrow">More than a camera</p><h2 id="more-title">Start with the information you have.</h2>
+<div class="clinical-cards food-methods"><article><h3>Take or upload a picture</h3><p>Start with suggested foods and portions. Review ingredients or preparation details the photo might miss, such as oil in a sauce. A food catalogue and the reviewed portion inform the calorie estimate.</p></article>
+<article><h3>Search foods</h3><p>Find and choose an entry by name when you know what you ate. Check that the food and serving match your meal.</p></article><article><h3>Use the label calculator</h3><p>Start with the nutrition information on the package and the portion you ate, rather than estimating from an image.</p></article></div></div></section>
+<section class="section alt" aria-labelledby="goal-title"><div class="wrap food-grid"><div><p class="eyebrow">Your day in context</p><h2 id="goal-title">A daily goal is a reference, not a verdict.</h2><p class="clinical-lead">For an adult following a weight plan, current and target weight belong in planning; a desired change on its own does not determine a daily calorie target. Meal Diary shows how recorded meals add up against a chosen daily goal. Being above it is information about the log, not an instruction to skip a meal or exercise it away.</p></div>
+<aside class="clinical-workbench food-card"><h3>One meal or the whole week?</h3><p>Food Calories opens Meal Diary for the meal and today’s intake. Diet Intelligence is where you explore nutrition, hydration and patterns across days.</p><a class="pill" href="/universe/diet-intelligence/">Explore Diet Intelligence</a></aside></div></section>
+</main><footer class="bottom"><div class="wrap bottom-inner"><span>ELISENCE · Food Calories</span><nav aria-label="Footer"><a href="/universe/nutrition-metabolism/#map">Back to Nutrition &amp; Metabolism</a><a href="/for-institutions/#contact">Contact Us</a></nav></div></footer><script src="./food.js" defer></script></body></html>
