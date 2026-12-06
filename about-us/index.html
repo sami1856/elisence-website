@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About Us | ELISENCE</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Learn why ELISENCE is building a connected digital health ecosystem for people, care teams and institutions, starting with diabetes." />
+  <link rel="canonical" href="https://elisence.com/about-us/" />
+
+  <!-- JSON-LD: Organization -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ELISENCE",
+  "url": "https://elisence.com/",
+  "description": "Learn why ELISENCE is building a connected digital health ecosystem for people, care teams and institutions, starting with diabetes.",
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "Sam Asi"
+    },
+    {
+      "@type": "Person",
+      "name": "Shiva Razdar"
+    }
+  ]
+}
+  </script>
+
+
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #04101f 0%, #02040a 45%, #000000 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ───────────────────────────
+       Top mini-nav (Home / Phases / About ...)
+       ─────────────────────────── */
+    .top-nav {
+      width: 100%;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: flex-start;
+      gap: 18px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .top-nav { align-items: center; flex-wrap: wrap; }
+    .top-nav .return-home {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 18px;
+      text-transform: none;
+      letter-spacing: 0.025em;
+      font-size: 14px;
+      color: #e3f2ff;
+    }
+    .top-nav .return-home:hover { transform: translateY(-2px); padding-right: 18px; }
+    .top-nav .return-home:active { transform: scale(0.99); }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-btn, .nav-btn:hover, .nav-btn:active { transition: none; }
+    }
+
+    .top-nav a {
+      color: #a9d4ff;
+    }
+
+    /* ───────────────────────────
+       Right-side neon menu (همان استایل مشترک)
+       ─────────────────────────── */
+    .side-nav {
+      position: fixed;
+      right: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .nav-btn {
+      display: block;
+      padding: 13px 38px;
+      border-radius: 999px;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #e3f2ff;
+      background: radial-gradient(circle at top, rgba(0, 130, 255, 0.45), rgba(0, 10, 35, 0.97));
+      border: 1px solid rgba(90, 185, 255, 0.9);
+      box-shadow:
+        0 0 16px rgba(0, 130, 255, 0.95),
+        0 0 34px rgba(0, 40, 120, 0.95);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, padding 0.2s ease;
+      text-align: center;
+    }
+
+    .nav-btn:hover {
+      transform: translateX(-4px);
+      padding-right: 44px;
+      box-shadow:
+        0 0 22px rgba(0, 190, 255, 1),
+        0 0 46px rgba(0, 80, 200, 1);
+      background: radial-gradient(circle at top, rgba(0, 170, 255, 0.7), rgba(0, 25, 80, 1));
+    }
+
+    .nav-btn:active {
+      transform: translateX(-2px) scale(0.99);
+    }
+
+    /* ───────────────────────────
+       Main layout
+       ─────────────────────────── */
+    .page-shell {
+      min-height: calc(100vh - 60px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 40px 80px 40px;
+    }
+
+    .content-main {
+      width: 100%;
+      max-width: 1100px;
+      margin-right: 190px; /* جا برای منوی سمت راست */
+    }
+
+    .hero-panel {
+      width: 100%;
+      border-radius: 26px;
+      padding: 40px 34px 42px 34px;
+      background: radial-gradient(circle at top left, rgba(0, 156, 255, 0.32), rgba(0, 12, 40, 0.96));
+      border: 1px solid rgba(70, 190, 255, 0.6);
+      box-shadow:
+        0 0 34px rgba(0, 170, 255, 0.9),
+        0 0 110px rgba(0, 80, 200, 0.5);
+      margin-bottom: 26px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.35;
+      margin-bottom: 22px;
+      color: #e0f2fe;
+      max-width: 920px;
+    }
+
+    .hero-copy {
+      max-width: 920px;
+    }
+
+    .hero-copy p {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #cbd5ff;
+      margin-bottom: 16px;
+    }
+
+    .hero-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hero-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: #a9d4ff;
+      margin-bottom: 10px;
+    }
+
+    .hero-copy .why-it-matters-title {
+      font-size: 16px;
+      margin: 22px 0 10px;
+      color: #e0f2fe;
+      font-weight: 600;
+    }
+
+    .hero-copy ul {
+      margin: 4px 0 0 18px;
+      padding: 0;
+      list-style: disc;
+    }
+
+    .hero-copy li {
+      font-size: 15px;
+      line-height: 1.85;
+      color: #cbd5ff;
+      margin-bottom: 10px;
+    }
+
+    .hero-copy li:last-child {
+      margin-bottom: 0;
+    }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .sections-grid-pair {
+      align-items: stretch;
+    }
+
+    .sections-grid-pair > .section-panel {
+      height: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-panel {
+      border-radius: 20px;
+      padding: 18px 18px 20px 18px;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.96), rgba(2, 6, 23, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow:
+        0 0 22px rgba(0, 140, 255, 0.55),
+        0 0 40px rgba(15, 23, 42, 0.95);
+      font-size: 14px;
+      color: #e2f0ff;
+      line-height: 1.8;
+    }
+
+    .section-panel h2 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #e5f3ff;
+    }
+
+    .section-panel .why-it-matters-title {
+      font-size: 16px;
+      margin: 14px 0 8px;
+      color: #e5f3ff;
+      font-weight: 600;
+    }
+
+    .section-panel p {
+      margin-bottom: 10px;
+    }
+
+    .section-panel ul {
+      margin: 4px 0 4px 18px;
+    }
+
+    .section-panel li {
+      margin-bottom: 4px;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #93c5fd;
+      margin-bottom: 6px;
+    }
+
+    .link-inline a {
+      color: #7dd3fc;
+      text-decoration: underline;
+    }
+
+    /* Mission — Founder-style two-column layout (Mission section only) */
+    .section-panel.mission-panel {
+      grid-column: 1 / -1;
+      padding: 28px 26px;
+      border-radius: 26px;
+    }
+
+    .mission-layout {
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .mission-copy {
+      min-width: 0;
+    }
+
+    .mission-visual {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      border-radius: 26px;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+      border: 1px solid rgba(70, 190, 255, 0.55);
+      box-shadow:
+        0 0 34px rgba(0, 170, 255, 0.85),
+        0 0 110px rgba(0, 80, 200, 0.48),
+        0 0 160px rgba(56, 189, 248, 0.18),
+        0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .mission-visual img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 26px;
+    }
+
+    /* Multi-Phase Platform — same design language as Mission; image LEFT, full text height */
+    .section-panel.multiphase-panel {
+      grid-column: 1 / -1;
+      padding: 28px 26px;
+      border-radius: 26px;
+    }
+
+    .multiphase-layout {
+      display: grid;
+      grid-template-columns: 42fr 58fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .multiphase-visual {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 18px;
+      border-radius: 26px;
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.92), rgba(2, 6, 23, 0.96));
+      border: 1px solid rgba(70, 190, 255, 0.55);
+      box-shadow:
+        0 0 34px rgba(0, 170, 255, 0.85),
+        0 0 110px rgba(0, 80, 200, 0.48),
+        0 0 160px rgba(56, 189, 248, 0.18),
+        0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .multiphase-visual img {
+      display: block;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 26px;
+    }
+
+    .multiphase-copy {
+      min-width: 0;
+      height: 100%;
+    }
+
+    .multiphase-copy .why-it-matters-title {
+      font-size: 16px;
+      margin: 18px 0 8px;
+      color: #e5f3ff;
+    }
+
+    .multiphase-copy ul {
+      margin: 4px 0 0 18px;
+    }
+
+    .multiphase-copy li {
+      margin-bottom: 6px;
+    }
+
+    .multiphase-copy li:last-child {
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 960px) {
+      .page-shell {
+        padding: 80px 18px 174px 18px;
+      }
+
+      .content-main {
+        margin-right: 0;
+      }
+
+      .sections-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mission-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .mission-visual {
+        order: 2;
+        width: 100%;
+      }
+
+      .mission-copy {
+        order: 1;
+      }
+
+      .multiphase-layout {
+        grid-template-columns: 42fr 58fr;
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .multiphase-visual {
+        width: auto;
+        height: 100%;
+        align-self: stretch;
+      }
+
+      .multiphase-copy {
+        height: 100%;
+      }
+
+      .side-nav {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        top: auto;
+        bottom: 18px;
+        transform: none;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .nav-btn {
+        padding: 9px 20px;
+        font-size: 11px;
+        letter-spacing: 0.11em;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .multiphase-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        align-items: start;
+      }
+
+      .multiphase-visual {
+        width: 100%;
+        height: auto;
+        min-height: 240px;
+      }
+
+      .multiphase-visual img {
+        flex: none;
+        height: auto;
+        min-height: 240px;
+        max-height: none;
+        object-fit: cover;
+      }
+
+      .multiphase-copy {
+        height: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section-panel.mission-panel,
+      .section-panel.multiphase-panel {
+        padding: 22px 18px;
+      }
+
+      .mission-layout,
+      .multiphase-layout {
+        gap: 22px;
+      }
+
+      .mission-visual {
+        padding: 14px;
+        width: 100%;
+      }
+
+      .multiphase-visual {
+        padding: 14px;
+        width: 100%;
+      }
+    }
+    .nav-btn:focus-visible, .top-nav a:focus-visible, .link-inline a:focus-visible {
+      outline: 2px solid #e0f2fe;
+      outline-offset: 4px;
+    }
+    @media (max-width: 360px) { .page-shell { padding-bottom: 250px; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- Right-side neon menu -->
+  <nav class="side-nav" aria-label="Explore ELISENCE">
+    <a href="/"         class="nav-btn">Home</a>
+    <a href="/universe/"        class="nav-btn">Phases</a>
+    <a href="/for-institutions/"   class="nav-btn">Governments</a>
+    <a href="/about-us/" aria-current="page"         class="nav-btn">About</a>
+    <a href="https://legacy.elisence.com/story"         class="nav-btn">Story</a>
+    <a href="/for-institutions/#video"         class="nav-btn">Videos</a>
+    <a href="/for-institutions/#contact"       class="nav-btn">Contact</a>
+    <a href="https://elisence.com/founder.html" class="nav-btn">Founder</a>
+    <a href="https://legacy.elisence.com/articles"      class="nav-btn">Articles</a>
+
+  </nav>
+
+  <!-- Top mini-nav -->
+  <nav class="top-nav" aria-label="Breadcrumb">
+    <a class="nav-btn return-home" href="/">Return to Home</a>
+    <a href="/universe/">Phases</a>
+    <a href="/about-us/" aria-current="page">About</a>
+  </nav>
+
+  <div class="page-shell">
+    <main class="content-main">
+
+      <!-- HERO -->
+      <section class="hero-panel">
+        <h1 class="hero-title">
+          Life goes on between appointments.<br />
+          Care should stay connected.
+        </h1>
+        <div class="hero-copy">
+          <p>People often arrive at an appointment carrying pieces of their health story: a letter, a reading on their phone, a change they noticed at home. Bringing those pieces together should be part of the care experience.</p>
+          <p>ELISENCE is a digital health ecosystem built around the person. We’re bringing everyday health, family support and professional care into a connected experience, with a dedicated platform for institutions to understand how care reaches people.</p>
+          <p class="link-inline">Founded by <a href="https://elisence.com/founder.html">Sam Asi</a> and co-founded by <a href="https://elisence.com/shiva/">Shiva Razdar</a>, ELISENCE grew from a question: how can we make it easier to carry your health story from one day, and one appointment, to the next?</p>
+        </div>
+      </section>
+
+      <!-- MAIN SECTIONS -->
+      <section class="sections-grid">
+
+        <!-- Mission -->
+        <article class="section-panel mission-panel">
+          <div class="mission-layout">
+            <div class="mission-copy">
+              <div class="section-tag">Mission</div>
+              <h2>1. Our Mission</h2>
+              <p>Our mission is to connect the pieces of care people rely on, especially when distance, language or everyday circumstances make support harder to reach.</p>
+              <p>We want to help save lives, lower the cost of care and make good health support easier to reach. That starts with practical things: making information easier to understand, helping people prepare for a conversation, and making it easier to follow what happens next.</p>
+              <p class="link-inline"><a href="https://legacy.elisence.com/story">Read the ELISENCE story</a>.</p>
+            </div>
+            <div class="mission-visual">
+              <img
+                src="/assets/about-mission.jpeg"
+                alt="Family at the centre of a glowing network of health and care services"
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+        </article>
+
+        <!-- Multi-Phase Platform -->
+        <article class="section-panel multiphase-panel">
+          <div class="multiphase-layout">
+            <div class="multiphase-visual">
+              <img
+                src="/assets/about-multiphase.jpeg"
+                alt="Illustration of the ELISENCE home screen with social, wellbeing and care tools"
+                width="1536"
+                height="1024"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="multiphase-copy">
+              <div class="section-tag">Multi-Phase Platform</div>
+              <h2>2. Multi-Phase Platform</h2>
+              <p>We’re building ELISENCE in phases, starting with diabetes. Diabetes makes the need for connected care especially clear: readings, meals, activity and questions build up every day, while appointments are weeks or months apart.</p>
+              <p>Imagine someone getting ready for a diabetes review. They can bring a week of readings together with notes about their routine and decide what to discuss with their care team. The visit starts with what mattered that week.</p>
+              <p>The wider ecosystem builds on that idea. ELIS is the social home for staying connected. ELISA is the personal AI assistant, designed to help people organise information and prepare questions. Health and care tools give relevant observations, medicines and documents a place in the same journey.</p>
+              <h3 class="why-it-matters-title">Why It Matters</h3>
+              <ul>
+                <li>People can see what changed over time and bring that context to a visit.</li>
+                <li>Families and carers can support the person through defined roles and permissions.</li>
+                <li>New capabilities can build on the same care journey as the ecosystem grows.</li>
+              </ul>
+              <p class="link-inline"><a href="/universe/">Explore ELISENCE Universe</a>.</p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Governments — Hero-panel design language -->
+      <section class="hero-panel governments-panel">
+        <div class="hero-label">GOVERNMENTS &amp; REGULATORS</div>
+        <h2 class="hero-title">3. Designed for Health Systems and Institutions</h2>
+        <div class="hero-copy">
+          <p>A health ministry wants to know who a programme reaches. A hospital needs to see where follow-up records need attention. A university wants to know which observations support a study. ELISENCE is designed to give each team a report suited to its question.</p>
+          <p>Take an aggregated programme report. A public health team can compare recorded follow-up across regions, open the definition behind the measure and see which sources contributed. That helps the team decide where to ask for more context.</p>
+          <p>The institutional platform is built around role, purpose and scope. Reports show where the evidence came from, what was counted and which comparisons the underlying records support.</p>
+          <h3 class="why-it-matters-title">Why It Matters</h3>
+          <ul>
+            <li>Public health teams can compare how a programme is reaching different communities.</li>
+            <li>Hospitals can use service reports to plan what to review next.</li>
+            <li>Research teams can examine the group definition and the data sources behind a study output.</li>
+          </ul>
+          <p class="link-inline"><a href="/for-institutions/">Explore For Institutions</a>.</p>
+        </div>
+      </section>
+
+      <!-- REMAINING SECTIONS -->
+      <section class="sections-grid sections-grid-pair">
+
+        <!-- Built for Real People -->
+        <article class="section-panel">
+          <div class="section-tag">HUMANITY &amp; PEOPLE</div>
+          <h2>4. Built for Real People</h2>
+          <p>Health is part of everyday life. A teenager might be managing diabetes around school and sport. A parent might be preparing questions for a visit. Someone caring for a relative might be helping them keep track of the next appointment.</p>
+          <p>ELISENCE brings together the tools people use in those moments: everyday connection through ELIS, help getting organised through ELISA, and a place for the health information they want to come back to.</p>
+          <h3 class="why-it-matters-title">Why It Matters</h3>
+          <ul>
+            <li>People can carry their priorities from daily life into a conversation about care.</li>
+            <li>People choose what health information to share, with whom and for what purpose.</li>
+          </ul>
+          <p class="link-inline"><a href="/for-people/">Explore For People</a>.</p>
+        </article>
+
+        <!-- Global Vision -->
+        <article class="section-panel">
+          <div class="section-tag">GLOBAL VISION</div>
+          <h2>5. Our Global Vision</h2>
+          <p>Families live in different places, speak different languages and receive care through different health systems. We’re designing ELISENCE with those differences in mind, so people can understand their information and take part in decisions about their care.</p>
+          <p>We want to work alongside existing services and help people carry the relevant parts of their health story across them. For institutions, that means designing around local workflows, permissions and reporting needs.</p>
+          <h3 class="why-it-matters-title">A healthier future. A chance to save lives.</h3>
+          <p class="link-inline"><a href="/for-institutions/">Explore For Institutions</a>.</p>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+
+
+</body>
+</html>
