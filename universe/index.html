@@ -1,7 +1,128 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#040d1e">
 <meta name="description" content="Find the pieces of your care, from the next appointment to results and records over time."><title>Medical &amp; Clinical | ELISENCE Universe</title>
-<link rel="stylesheet" href="/for-institutions/institutions.css"><link rel="stylesheet" href="/universe/universe.css"><script src="/universe/universe.js" defer></script><link rel="stylesheet" href="/universe/orbit-menu-v84.css"><link rel="stylesheet" href="/universe/viewport-v85.css"></head><body>
+<link rel="stylesheet" href="/for-institutions/institutions.css"><link rel="stylesheet" href="/universe/universe.css"><script src="/universe/universe.js" defer></script><link rel="stylesheet" href="/universe/orbit-menu-v84.css"><style id="universe-laptop-fit">
+/* Fit the entire area map on ordinary laptop viewports without altering mobile layouts. */
+@media (min-width: 768px) and (min-height: 430px) {
+  body:has(main.universe) .top-inner { padding-block: clamp(5px, 1.1dvh, 10px); }
+  main.universe {
+    --map-node-height: clamp(44px, 9.8dvh, 75px);
+    --map-node-width: clamp(95px, 11.4vw, 126px);
+    padding-block: clamp(9px, 2.15dvh, 22px) clamp(14px, 2.7dvh, 28px);
+  }
+  .universe .universe-intro { margin-bottom: clamp(6px, 1.3dvh, 14px); }
+  .universe .universe-intro .eyebrow { font-size: .70rem; margin-bottom: 2px; }
+  .universe .universe-intro h1 {
+    font-size: clamp(29px, 6.35dvh, 56px);
+    margin-bottom: 3px;
+  }
+  .universe .universe-intro p:last-child {
+    max-width: none;
+    font-size: clamp(.77rem, 2.35dvh, .93rem);
+    line-height: 1.28;
+  }
+  .universe .worlds { margin-bottom: clamp(6px, 1.4dvh, 13px); gap: 4px 6px; }
+  .universe .world-link {
+    min-height: clamp(29px, 5.5dvh, 40px);
+    padding: 3px clamp(5px, .72vw, 11px);
+    font-size: clamp(.70rem, 1.1vw, .86rem);
+    gap: .3rem;
+  }
+  .universe .world-link span { font-size: .69rem; }
+  .universe .universe-board { padding: clamp(8px, 1.7dvh, 22px) clamp(9px, 2.1vw, 26px); }
+  .universe .board-header { max-width: none; }
+  .universe .board-header .eyebrow {
+    padding: 1px 8px;
+    margin-bottom: 2px;
+    line-height: 1.35;
+    font-size: .69rem;
+  }
+  .universe .board-header h2 {
+    font-size: clamp(22px, 4.9dvh, 41px);
+    margin-bottom: 3px;
+  }
+  .universe .board-header p:last-child {
+    font-size: clamp(.78rem, 2.45dvh, .95rem);
+    line-height: 1.25;
+  }
+  .universe .constellation { margin-top: clamp(4px, 1.4dvh, 12px); }
+  .universe .institution {
+    width: calc(var(--map-node-width) + 12px);
+    min-height: var(--map-node-height);
+    gap: 2px;
+    padding: 3px 7px;
+    font-size: clamp(.75rem, 2.3dvh, .9rem);
+    line-height: 1.16;
+  }
+  .universe .institution svg, .universe .planet svg {
+    width: clamp(15px, 3.45dvh, 24px);
+    height: clamp(15px, 3.45dvh, 24px);
+  }
+  .universe .planets {
+    gap: clamp(4px, 1.2dvh, 10px) 7px;
+    margin-top: clamp(4px, 1.3dvh, 11px);
+    max-width: 37rem;
+  }
+  .universe .planet {
+    width: min(100%, var(--map-node-width));
+    min-height: var(--map-node-height);
+    aspect-ratio: auto;
+    padding: 3px 6px;
+    gap: clamp(2px, .5dvh, 5px);
+    font-size: clamp(.73rem, 2.4dvh, .92rem);
+    line-height: 1.13;
+    overflow-wrap: normal;
+  }
+  .universe .universe-board .page-nav-guide {
+    font-size: .76rem;
+    line-height: 1.28;
+    margin: clamp(5px, 1.25dvh, 11px) auto 4px;
+  }
+  .universe .page-nav { gap: .55rem; }
+  .universe .page-nav .pill {
+    min-height: clamp(29px, 5.4dvh, 40px);
+    padding: 2px 12px;
+    font-size: .77rem;
+  }
+  .universe .page-nav span { font-size: .73rem; }
+}
+@media (min-width: 768px) and (min-height: 430px) and (max-height: 510px) {
+  .universe .feature-section { margin-top: 6px; }
+  .universe .hint { margin-top: 5px; font-size: .76rem; line-height: 1.28; }
+}
+@media (min-width: 768px) and (min-height: 430px) and (max-height: 570px) {
+  /* Put the institutional entry on the same orbit when vertical space is scarce. */
+  .universe .constellation {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    align-items: stretch;
+    justify-items: center;
+    max-width: 37rem;
+    gap: clamp(4px, 1.2dvh, 8px) 6px;
+  }
+  .universe .constellation .planets { display: contents; }
+  .universe .constellation .institution {
+    grid-column: span 2;
+    width: min(100%, calc(var(--map-node-width) + 7px));
+  }
+  .universe .constellation .planets .planet { grid-column: span 2; }
+  .universe .constellation .planets[data-count="4"] .planet:last-child {
+    grid-column: 4 / span 2;
+  }
+  .universe .universe-board .page-nav-guide { max-width: none; }
+  .universe .worlds { flex-wrap: nowrap; }
+  .universe .world-link { flex: 0 1 auto; min-width: 0; }
+}
+@media (min-width: 768px) and (max-width: 960px) and (min-height: 430px) and (max-height: 570px) {
+  .universe .world-link {
+    padding-inline: 4px;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.17;
+  }
+  .universe .worlds { gap: 4px; }
+}
+</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-inner">
 <a class="brand" href="/" aria-label="ELISENCE home"><img src="/for-people/media/emblem.png" alt="" width="30" height="30">ELISENCE</a>
