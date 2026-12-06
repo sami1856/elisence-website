@@ -62,3 +62,8 @@ a:focus-visible{outline:2px solid #9ddfff;outline-offset:4px}
 @media(max-width:370px){.assembly-people-nav{gap:.55rem}.assembly-people-nav a{font-size:.81rem}}
 
 .review-photo.review-elis-overview img{aspect-ratio:auto;object-fit:contain}
+
+.hero-motion-dot{visibility:hidden}
+.hero-motion-enabled .hero-motion-dot{visibility:visible}
+.hero-motion-enabled .hero-motion-still{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.hero-motion-enabled .hero-motion-dot{visibility:hidden}.hero-motion-enabled .hero-motion-still{visibility:visible}}

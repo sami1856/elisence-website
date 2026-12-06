@@ -9,7 +9,7 @@
 .home-nav a{padding:0 .82rem;border:1px solid #2c5a86;background:#0a1f38;transition:transform .19s ease,box-shadow .19s ease,border-color .19s ease}
 @media(hover:hover){.home-nav a:hover{transform:translateY(-2px) scale(1.025);border-color:#81ccff;box-shadow:0 6px 20px -7px #198cff}}
 a:focus-visible{outline:2px solid #c3e9ff;outline-offset:4px}
-.hero::before,.orb-system,.hero-orb,.orb-p{animation:none}
+.hero::before,.hero-orb,.orb-p{animation:none}
 .hero-tagline{font-size:clamp(1rem,2vw,1.12rem);font-weight:400;color:#bfd3ea;max-width:52ch}
 .hero-routes .portal{min-width:0;width:min(100%,148px);max-width:150px;transition:transform .2s ease,box-shadow .2s ease}
 .hero-routes .portal:hover,.hero-routes .portal:focus-visible{transform:translateY(-2px) scale(1.035)}
@@ -46,3 +46,8 @@ a:focus-visible{outline:2px solid #c3e9ff;outline-offset:4px}
 .home-explainer-story img{display:block;width:100%;height:auto;border:1px solid #416f9b;border-radius:14px}
 .home-explainer-story figcaption{margin-top:.48rem;color:#c6daee;font-size:.875rem;line-height:1.45}
 @media(min-width:840px){.home-explainer-story{grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(1rem,3vw,2rem)}}
+
+.hero-motion-dot{visibility:hidden}
+.hero-motion-enabled .hero-motion-dot{visibility:visible}
+.hero-motion-enabled .hero-motion-still{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.hero-motion-enabled .hero-motion-dot{visibility:hidden}.hero-motion-enabled .hero-motion-still{visibility:visible}}

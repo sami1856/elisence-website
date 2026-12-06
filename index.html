@@ -478,7 +478,8 @@
 
   </style>
   <link rel="canonical" href="https://elisence.com/">
-  <link rel="stylesheet" href="/home-preview.css">
+  <link rel="stylesheet" href="/home-preview.css?motion=1">
+<script src="/media/hero-motion.js" defer></script>
 </head>
 <body>
 
@@ -513,6 +514,7 @@
              xmlns="http://www.w3.org/2000/svg">
           <defs>
             <!-- Wide blur for halo bleed around sphere limb -->
+            <clipPath id="home-orbit-back-clip" clipPathUnits="userSpaceOnUse"><rect x="-120" y="-28" width="240" height="34"/></clipPath>
             <filter id="glow-back-wide" x="-100%" y="-500%" width="300%" height="1100%">
               <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
               <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -543,6 +545,7 @@
                   stroke="rgba(200,238,255,0.94)"
                   stroke-width="1.8"
                   stroke-linecap="round"/>
+            <g clip-path="url(#home-orbit-back-clip)"><circle class="hero-motion-dot" r="3" fill="#c7ebff" filter="url(#glow-dot)"><animateMotion data-hero-motion begin="indefinite" dur="5.2s" repeatCount="indefinite" path="M 108,6 A 108,27 0 0,0 -108,6 A 108,27 0 0,0 108,6" /></circle></g>
           </g>
         </svg>
 
@@ -557,6 +560,7 @@
         <svg class="ring-svg ring-front" viewBox="-145 -90 290 180"
              xmlns="http://www.w3.org/2000/svg">
           <defs>
+            <clipPath id="home-orbit-front-clip" clipPathUnits="userSpaceOnUse"><rect x="-120" y="6" width="240" height="34"/></clipPath>
             <!-- Layered glow filter for front arc -->
             <filter id="glow-front" x="-60%" y="-200%" width="220%" height="500%">
               <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b"/>
@@ -587,13 +591,8 @@
                   stroke-width="1.5"
                   stroke-linecap="round"/>
 
-            <!-- Traveling point of light — full closed CCW orbit.
-                 BUG FIX (006D): second arc corrected to sweep=0 (was wrongly sweep=1,
-                 making BOTH arcs go through top — dot was visible on back arc).
-                 Correct orbit: right→(CCW top/back)→left→(CCW bottom/front)→right
-                 Opacity: hidden 0–50% (back arc, top), visible 50–100% (front arc, bottom). -->
-            <circle cx="36" cy="31" r="3" fill="#c7ebff" filter="url(#glow-dot)">
-            </circle>
+            <circle class="hero-motion-still" cx="36" cy="31" r="3" fill="#c7ebff" filter="url(#glow-dot)" />
+            <g clip-path="url(#home-orbit-front-clip)"><circle class="hero-motion-dot" r="3" fill="#c7ebff" filter="url(#glow-dot)"><animateMotion data-hero-motion begin="indefinite" dur="5.2s" repeatCount="indefinite" path="M 108,6 A 108,27 0 0,0 -108,6 A 108,27 0 0,0 108,6" /></circle></g>
 
           </g>
         </svg>
@@ -671,15 +670,6 @@
 
   <!-- ══ STAR FIELD ══════════════════════════════════ -->
   <script>
-    /* Pause SVG SMIL animations when reduced-motion is preferred */
-    (function () {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.querySelectorAll('animateMotion, animate').forEach(function (el) {
-          el.setAttribute('begin', 'indefinite');
-        });
-      }
-    })();
-
     (function () {
       const cv  = document.getElementById('stars');
       const ctx = cv.getContext('2d');

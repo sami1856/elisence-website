@@ -319,7 +319,7 @@
         transform: perspective(1000px) rotateY(10deg) rotateX(-2deg) rotateZ(10deg) translateY(0);
       }
       50% {
-        transform: perspective(1000px) rotateY(10deg) rotateX(-2deg) rotateZ(10deg) translateY(-11px);
+        transform: perspective(1000px) rotateY(10deg) rotateX(-3deg) rotateZ(7deg) translateY(-19px);
       }
     }
 
@@ -420,8 +420,9 @@
     }
 
   </style>
-  <link rel="stylesheet" href="./review.css">
-<link rel="stylesheet" href="/review-nav.css"></head>
+  <link rel="stylesheet" href="./review.css?motion=1">
+<link rel="stylesheet" href="/review-nav.css"><script src="/media/hero-motion.js" defer></script>
+</head>
 <body>
 
   <a class="review-skip" href="#main-content">Skip to content</a>
@@ -605,6 +606,7 @@
                 clip-path="url(#clip-lower)"
                 filter="url(#og-b)"
                 transform="rotate(-10, 50, 50)"/>
+              <g clip-path="url(#clip-lower)"><g transform="rotate(-10, 50, 50)"><circle class="hero-motion-dot" r="1.5" fill="#c7ebff" filter="url(#og-b)"><animateMotion data-hero-motion begin="indefinite" dur="6s" repeatCount="indefinite" path="M 4,50 A 46,12 0 0,1 96,50 A 46,12 0 0,1 4,50" /></circle></g></g>
             </svg>
 
             <!-- PHONE 3D — z=2 -->
@@ -651,13 +653,8 @@
                 clip-path="url(#clip-upper)"
                 filter="url(#og-f)"
                 transform="rotate(-10, 50, 50)"/>
-              <!-- Orbit particles — restrained, 2 dots -->
-              <circle cx="24" cy="60" r="1.8" fill="rgba(180,235,255,0.95)" filter="url(#og-f)">
-                
-              </circle>
-              <circle cx="82" cy="43" r="1.2" fill="rgba(140,210,255,0.70)" filter="url(#og-f)">
-                
-              </circle>
+              <circle class="hero-motion-still" cx="82" cy="43" r="1.5" fill="#c7ebff" filter="url(#og-f)" />
+              <g clip-path="url(#clip-upper)"><g transform="rotate(-10, 50, 50)"><circle class="hero-motion-dot" r="1.5" fill="#c7ebff" filter="url(#og-f)"><animateMotion data-hero-motion begin="indefinite" dur="6s" repeatCount="indefinite" path="M 4,50 A 46,12 0 0,1 96,50 A 46,12 0 0,1 4,50" /></circle></g></g>
             </svg>
 
           </div><!-- /.phone-scene -->
