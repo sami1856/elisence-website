@@ -419,6 +419,60 @@
       pointer-events: none;
     }
 
+    /* ELISENCE blue navigation, compact beside the For People hero. */
+    .people-orbit-nav {
+      position: relative; z-index: 3;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: min(100% - 40px, 600px); gap: 12px;
+      margin: 0 auto; padding: 24px 0 32px;
+    }
+    .people-orbit-nav a {
+      position: relative; isolation: isolate;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 6px;
+      font-size: .75rem; font-weight: 650; letter-spacing: .045em;
+      text-align: center; color: #e3f2ff; text-decoration: none;
+      border: 1px solid rgba(90,185,255,.83); border-radius: 999px;
+      background: radial-gradient(ellipse at top, rgba(0,130,255,.40), rgba(0,10,35,.97));
+      box-shadow: 0 6px 13px -5px rgba(0,166,255,.80), 0 0 13px rgba(0,116,255,.42);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .people-orbit-nav a:hover {
+        z-index: 2; transform: scale(1.09);
+        border-color: #a6e4ff;
+        background: radial-gradient(ellipse at top, rgba(0,170,255,.66), rgba(0,25,80,.99));
+        box-shadow: 0 10px 21px -4px rgba(0,190,255,1), 0 0 22px rgba(0,140,255,.84);
+      }
+    }
+    .people-orbit-nav a:focus-visible {
+      outline: 2px solid #bfeaff; outline-offset: 3px;
+      box-shadow: 0 9px 18px -4px rgba(0,190,255,1), 0 0 20px rgba(0,140,255,.84);
+    }
+    @media (min-width: 1040px) and (min-height: 550px) {
+      #main-content { position: relative; }
+      .hero-cinematic .hero-inner { padding-right: 150px; }
+      .hero-cinematic .hero-right { min-width: 0; }
+      .hero-cinematic .phone-scene { max-width: 100%; }
+      .people-orbit-nav {
+        position: absolute; top: clamp(82px, calc(50dvh - 163px), 340px);
+        right: max(24px, calc((100vw - 1370px) / 2));
+        width: 112px; padding: 0; margin: 0;
+        grid-template-columns: 1fr; gap: 8px;
+      }
+      .people-orbit-nav a {
+        min-height: 29px; padding: 5px 8px;
+        font-size: .72rem; text-transform: uppercase;
+      }
+    }
+    @media (max-width: 360px) {
+      .people-orbit-nav { width: calc(100% - 28px); gap: 9px; }
+      .people-orbit-nav a { letter-spacing: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .people-orbit-nav a { transition: none; }
+      .people-orbit-nav a:hover { transform: none; }
+    }
   </style>
   <link rel="stylesheet" href="./review.css?motion=1">
 <link rel="stylesheet" href="/review-nav.css"><script src="/media/hero-motion.js?motion=1" defer></script>
@@ -663,6 +717,18 @@
       </div><!-- /.hero-inner -->
     </section>
 
+
+    <nav class="people-orbit-nav" aria-label="Explore ELISENCE">
+      <a href="/">Home</a>
+      <a href="/universe/">Phases</a>
+      <a href="/for-institutions/">Governments</a>
+      <a href="/about-us/">About</a>
+      <a href="https://legacy.elisence.com/story">Story</a>
+      <a href="/for-institutions/#video">Videos</a>
+      <a href="/for-institutions/#contact">Contact</a>
+      <a href="https://elisence.com/founder.html">Founder</a>
+      <a href="https://legacy.elisence.com/articles">Articles</a>
+    </nav>
 
     <div class="review-chapters">
       <section id="connect-chat" class="review-chapter" aria-labelledby="connect-title">
