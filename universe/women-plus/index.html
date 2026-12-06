@@ -1,7 +1,100 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#10182c"><meta name="description" content="Review fictional cycle and symptom entries in an example ELISENCE Women+ timeline."><title>Women+ | ELISENCE Universe</title>
-<link rel="stylesheet" href="/for-institutions/institutions.css"><link rel="stylesheet" href="/universe/medical-journey/journey.css"><link rel="stylesheet" href="/universe/women/wellbeing.css"><script src="./timeline.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap top-inner"><a class="brand" href="/" aria-label="ELISENCE home"><img src="/for-people/media/emblem.png" alt="" width="30" height="30">ELISENCE</a><nav class="top-nav" aria-label="Main navigation"><a href="/for-people/">For People</a><a href="/for-institutions/">For Institutions</a><a href="/universe/" aria-current="true">Universe</a><a class="pill" href="/for-institutions/#contact">Contact Us</a></nav></div></header>
+<link rel="stylesheet" href="/for-institutions/institutions.css"><link rel="stylesheet" href="/universe/medical-journey/journey.css"><link rel="stylesheet" href="/universe/women/wellbeing.css"><script src="./timeline.js" defer></script><style id="universe-feature-nav">
+    /* ELISENCE blue navigation, matching For People. */
+    .universe-orbit-nav {
+      position: relative; z-index: 3;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: min(100% - 40px, 600px); gap: 12px;
+      margin: 0 auto; padding: 24px 0 32px;
+    }
+    .universe-orbit-nav a {
+      position: relative; isolation: isolate;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 6px;
+      font-size: .75rem; font-weight: 650; letter-spacing: .045em;
+      text-align: center; color: #e3f2ff; text-decoration: none;
+      border: 1px solid rgba(90,185,255,.83); border-radius: 999px;
+      background: radial-gradient(ellipse at top, rgba(0,130,255,.40), rgba(0,10,35,.97));
+      box-shadow: 0 6px 13px -5px rgba(0,166,255,.80), 0 0 13px rgba(0,116,255,.42);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .universe-orbit-nav a:hover {
+        z-index: 2; transform: scale(1.09);
+        border-color: #a6e4ff;
+        background: radial-gradient(ellipse at top, rgba(0,170,255,.66), rgba(0,25,80,.99));
+        box-shadow: 0 10px 21px -4px rgba(0,190,255,1), 0 0 22px rgba(0,140,255,.84);
+      }
+    }
+    .universe-orbit-nav a:focus-visible {
+      outline: 2px solid #bfeaff; outline-offset: 3px;
+      box-shadow: 0 9px 18px -4px rgba(0,190,255,1), 0 0 20px rgba(0,140,255,.84);
+    }
+    @media (min-width: 768px) {
+
+      .universe-orbit-nav {
+        position: fixed; top: clamp(74px, calc(50dvh - 163px), 340px);
+        max-height: calc(100dvh - clamp(74px, calc(50dvh - 163px), 340px) - 12px);
+        overflow: visible;
+        right: max(24px, calc((100vw - 1370px) / 2));
+        width: 112px; padding: 0; margin: 0;
+        grid-template-columns: 1fr; gap: 8px;
+      }
+      .universe-orbit-nav a {
+        min-height: 29px; padding: 5px 8px;
+        font-size: .72rem; text-transform: uppercase;
+      }
+    }
+    @media (min-width: 768px) and (max-width: 1039px) {
+
+      .universe-orbit-nav { right: 14px; width: 92px; }
+      .universe-orbit-nav a { font-size: .67rem; padding-inline: 4px; letter-spacing: .025em; }
+    }
+    @media (min-width: 768px) and (max-height: 550px) {
+      .universe-orbit-nav { gap: 6px; }
+      .universe-orbit-nav a { min-height: 27px; padding-block: 4px; }
+    }
+    @media (min-width: 768px) and (max-height: 390px) {
+      .universe-orbit-nav { overflow: auto; padding: 4px; }
+    }
+    @media (max-width: 360px) {
+      .universe-orbit-nav { width: calc(100% - 28px); gap: 9px; }
+      .universe-orbit-nav a { letter-spacing: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .universe-orbit-nav a { transition: none; }
+      .universe-orbit-nav a:hover { transform: none; }
+    }
+
+    .universe-orbit-nav a { box-sizing: border-box; }
+    @media (min-width:768px) {
+      body.universe-feature-nav > main,
+      body.universe-feature-nav > footer {
+        padding-inline-end: max(150px, calc((100vw - 1370px) / 2 + 128px));
+      }
+    }
+    @media(min-width:768px) and (max-width:1039px){
+      body.universe-feature-nav > main, body.universe-feature-nav > footer { padding-inline-end: 118px; }
+    }
+    @media(max-width:767px) {
+      .universe-orbit-nav { padding-block: 15px 11px; gap: 8px; }
+      .universe-orbit-nav a { padding: 4px; }
+    }
+</style>
+</head>
+<body class="universe-feature-nav"><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap top-inner"><a class="brand" href="/" aria-label="ELISENCE home"><img src="/for-people/media/emblem.png" alt="" width="30" height="30">ELISENCE</a><nav class="top-nav" aria-label="Main navigation"><a href="/for-people/">For People</a><a href="/for-institutions/">For Institutions</a><a href="/universe/" aria-current="true">Universe</a><a class="pill" href="/for-institutions/#contact">Contact Us</a></nav></div></header>
+<nav class="universe-orbit-nav" aria-label="Explore ELISENCE">
+      <a href="/">Home</a>
+      <a href="/universe/">Phases</a>
+      <a href="/for-institutions/">Governments</a>
+      <a href="/about-us/">About</a>
+      <a href="https://legacy.elisence.com/story">Story</a>
+      <a href="/for-institutions/#video">Videos</a>
+      <a href="/for-institutions/#contact">Contact</a>
+      <a href="https://elisence.com/founder.html">Founder</a>
+      <a href="https://legacy.elisence.com/articles">Articles</a>
+    </nav>
 <main id="main" class="wh-page wh-plus"><div class="wrap"><nav class="trail" aria-label="Breadcrumb"><a href="/universe/">Universe</a><span aria-hidden="true">/</span><a href="/universe/life-care/#map">Life &amp; Care</a><span aria-hidden="true">/</span><span aria-current="page">Women+</span></nav></div><section class="hero journey-hero wh-hero"><div class="wrap wh-hero-grid"><div><p class="eyebrow">ELISENCE · Women+</p><h1>See what you noticed <em>over time.</em></h1><p class="lead">Women+ is designed to bring dated cycle records and symptoms together, with space for additional observations when they’re relevant. Look back at what you recorded rather than trying to remember it all at your next conversation.</p><p class="wh-stage">In development. Not yet available in the ELISENCE app.</p><div class="actions wh-actions"><a class="pill primary" href="#timeline">Explore the example timeline</a><a class="pill" href="/universe/women/">Explore Women</a></div></div><figure class="wh-frame"><img src="./media/log-hero.webp" width="768" height="512" fetchpriority="high" alt="An adult woman refers to her paper diary while recording an observation on her phone."><figcaption>Concept illustration, not an app screenshot.</figcaption></figure></div></section><section class="section alt" id="timeline" aria-labelledby="wh-timeline-heading"><div class="wrap"><div class="wh-example wh-review"><div><p class="eyebrow">Record, then review</p><h2 id="wh-timeline-heading">Bring two months into view.</h2><p>Pick a date to see what this fictional person wrote. In this example, cramps appear in two dated notes. That’s a detail to bring to a conversation, not an answer about what caused them.</p></div><figure class="wh-frame"><img src="./media/review-notes.webp" width="768" height="512" loading="lazy" alt="A hand compares dates in a paper calendar next to a phone."></figure></div>
 <div class="wh-paper wh-timeline" data-women-timeline><p class="wh-badge">Illustrative timeline · Fictional data</p><h3>Cycle and symptom notes</h3><p class="wh-timeline-help">Select a date. Only example dates are shown; columns are not spaced by the number of days between them.</p>
 <fieldset><legend>Choose an example date</legend><div class="wh-matrix"><div class="wh-stripes" aria-hidden="true"><span>Date</span><span>Period start</span><span>Cramps</span><span>Low energy</span></div><div class="wh-days"><label class="wh-date"><input type="radio" name="wh-date" aria-label="05 May: Period started and cramps noted" aria-controls="wh-entry-0" checked><span class="wh-date-label">05<br>May</span><span class="wh-marker wh-rose" aria-hidden="true">●</span><span class="wh-marker wh-violet" aria-hidden="true">●</span><span class="wh-marker wh-missing" aria-hidden="true">·</span></label><label class="wh-date"><input type="radio" name="wh-date" aria-label="08 May: Low energy noted" aria-controls="wh-entry-1" ><span class="wh-date-label">08<br>May</span><span class="wh-marker wh-missing" aria-hidden="true">·</span><span class="wh-marker wh-missing" aria-hidden="true">·</span><span class="wh-marker wh-green" aria-hidden="true">●</span></label><label class="wh-date"><input type="radio" name="wh-date" aria-label="16 May: No entry for this date" aria-controls="wh-entry-2" ><span class="wh-date-label">16<br>May</span><span class="wh-marker wh-missing" aria-hidden="true">·</span><span class="wh-marker wh-missing" aria-hidden="true">·</span><span class="wh-marker wh-missing" aria-hidden="true">·</span></label><label class="wh-date"><input type="radio" name="wh-date" aria-label="02 Jun: Period started and cramps noted" aria-controls="wh-entry-3" ><span class="wh-date-label">02<br>Jun</span><span class="wh-marker wh-rose" aria-hidden="true">●</span><span class="wh-marker wh-violet" aria-hidden="true">●</span><span class="wh-marker wh-missing" aria-hidden="true">·</span></label><label class="wh-date"><input type="radio" name="wh-date" aria-label="04 Jun: Low energy noted" aria-controls="wh-entry-4" ><span class="wh-date-label">04<br>Jun</span><span class="wh-marker wh-missing" aria-hidden="true">·</span><span class="wh-marker wh-missing" aria-hidden="true">·</span><span class="wh-marker wh-green" aria-hidden="true">●</span></label></div></div></fieldset>
