@@ -492,6 +492,24 @@
     }
   </style>
   <link rel="stylesheet" href="./review.css?motion=1">
+  <style>
+    @media (max-width: 767px) {
+      /* Give the 3D wrapper a real width in mobile WebKit so its
+         centre matches both SVG layers, not the image's intrinsic size. */
+      .hero-right .phone-scene {
+        --phone-height: clamp(240px, 74vw, 305px);
+        --phone-width: calc(var(--phone-height) * 390 / 844);
+      }
+      .hero-right .phone-3d-wrapper {
+        flex: none;
+        width: var(--phone-width);
+      }
+      .hero-right .phone-face {
+        width: 100%;
+        height: var(--phone-height);
+      }
+    }
+  </style>
 <link rel="stylesheet" href="/review-nav.css"><script src="/media/hero-motion.js?motion=1" defer></script>
 </head>
 <body>
