@@ -480,6 +480,53 @@
   </style>
   <link rel="canonical" href="https://elisence.com/">
   <link rel="stylesheet" href="/home-preview.css?motion=1">
+  <style>
+    .hero-feature-keys {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .45rem clamp(.4rem, 2vw, .7rem);
+      max-width: 100%;
+      margin: .2rem auto clamp(1.12rem, 3vw, 1.55rem);
+    }
+    .hero-feature-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: .15rem clamp(.50rem, 2.35vw, .90rem);
+      border: 1px solid #2c5a86;
+      border-radius: 999px;
+      background: #0a1f38;
+      color: #d9edff;
+      font-family: inherit;
+      font-size: clamp(.755rem, 3.2vw, .875rem);
+      line-height: 1.15;
+      white-space: nowrap;
+      cursor: default;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .19s ease, box-shadow .19s ease, border-color .19s ease;
+    }
+    .hero-feature-key:is(:active, :focus-visible) {
+      transform: translateY(-2px) scale(1.065);
+      border-color: #81ccff;
+      box-shadow: 0 10px 22px -7px #198cff, 0 4px 13px -7px #79d7ff;
+    }
+    @media (hover: hover) {
+      .hero-feature-key:hover {
+        transform: translateY(-2px) scale(1.065);
+        border-color: #81ccff;
+        box-shadow: 0 10px 22px -7px #198cff, 0 4px 13px -7px #79d7ff;
+      }
+    }
+    .hero-feature-key:focus-visible { outline: 2px solid #c3e9ff; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-feature-key { transition: none; transform: none !important; }
+    }
+  </style>
 <script src="/media/hero-motion.js?motion=1" defer></script>
 </head>
 <body>
@@ -499,6 +546,13 @@
   <!-- ══ HERO ══════════════════════════════════════════ -->
   <main id="main">
     <section class="hero" aria-labelledby="hero-slogan">
+
+      <div class="hero-feature-keys" role="group" aria-label="ELISENCE platform features">
+        <button type="button" class="hero-feature-key" aria-disabled="true">Zero Trust</button>
+        <button type="button" class="hero-feature-key" aria-disabled="true">Eight Languages</button>
+        <button type="button" class="hero-feature-key" aria-disabled="true">Region-Aware</button>
+      </div>
+
 
       <!-- ═══════════════════════════════════════════════════
            ORBITAL SYSTEM — back ring → orb → front ring
