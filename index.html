@@ -490,7 +490,7 @@
       justify-content: center;
       gap: clamp(.70rem, 3.8vw, 1.4rem);
       max-width: 100%;
-      margin: .2rem auto clamp(.8rem, 2.5vw, 1.1rem);
+      margin: clamp(.9rem, 4vw, 1.45rem) auto 0;
     }
     .hero-feature-key {
       box-sizing: border-box;
@@ -532,6 +532,43 @@
         border-color: #b8ecff;
         box-shadow: inset 0 0 11px #b2e7ff73, 0 12px 24px -5px #278fffcc, 0 5px 21px -5px #88e6ffd6;
       }
+    }
+
+    /* Keep the homepage within a laptop viewport without locking scrolling. */
+    @media (min-width: 800px) {
+      .hero { min-height: calc(100dvh - 74px); }
+    }
+    @media (min-width: 800px) and (max-height: 845px) {
+      .hero {
+        min-height: calc(100dvh - 56px);
+        padding-block: 54px 13px;
+      }
+      .hero .orb-system {
+        width: clamp(162px, 28dvh, 245px);
+        height: clamp(84px, calc(23dvh - 54px), 141px);
+        margin-bottom: 6px;
+      }
+      .hero .hero-orb {
+        width: clamp(70px, calc(17dvh - 30px), 114px);
+        height: clamp(70px, calc(17dvh - 30px), 114px);
+      }
+      .hero-slogan {
+        font-size: clamp(2rem, calc(5dvh + 2px), 2.75rem);
+        margin-bottom: 7px;
+      }
+      .hero-divider { margin-bottom: 7px; }
+      .hero .hero-tagline { font-size: .94rem; line-height: 1.45; }
+      .hero-explainer-link { margin-bottom: 10px; }
+      .hero-routes .portal {
+        max-width: clamp(128px, calc(8dvh + 80px), 148px);
+        height: clamp(127px, calc(26dvh - 29px), 190px);
+        aspect-ratio: auto;
+      }
+      .hero-routes .portal-inner { gap: .4rem; }
+      .hero-routes .portal-icon { width: 28px; height: 28px; }
+      .hero-feature-keys { --feature-orb-size: clamp(61px, 10dvh, 77px); }
+      .hero-feature-key { font-size: .75rem; }
+      .home-footer { min-height: 56px; padding-block: 5px; }
     }
     .hero-feature-key:focus-visible { outline: 2px solid #c3e9ff; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
@@ -672,11 +709,6 @@
         A digital health ecosystem for people, care teams and institutions.
       </p>
 
-      <div class="hero-feature-keys" role="group" aria-label="ELISENCE platform features">
-        <a class="hero-feature-key" href="/zero-trust/" aria-label="Zero Trust"><span aria-hidden="true">Zero<br>Trust</span></a>
-        <a class="hero-feature-key" href="/eight-languages/" aria-label="Eight Languages"><span aria-hidden="true">Eight<br>Languages</span></a>
-        <a class="hero-feature-key" href="/region-aware/" aria-label="Region-Aware"><span aria-hidden="true">Region-<br>Aware</span></a>
-      </div>
       <a class="hero-explainer-link" href="/what-is-elisence/">What is ELISENCE?</a>
 
       <!-- Route portals -->
@@ -717,6 +749,12 @@
 </div>
         </a>
       </nav>
+
+      <div class="hero-feature-keys" role="group" aria-label="ELISENCE platform features">
+        <a class="hero-feature-key" href="/zero-trust/" aria-label="Zero Trust"><span aria-hidden="true">Zero<br>Trust</span></a>
+        <a class="hero-feature-key" href="/eight-languages/" aria-label="Eight Languages"><span aria-hidden="true">Eight<br>Languages</span></a>
+        <a class="hero-feature-key" href="/region-aware/" aria-label="Region-Aware"><span aria-hidden="true">Region-<br>Aware</span></a>
+      </div>
     </section>
   </main>
   <footer class="home-footer"><span>ELISENCE</span><a href="/universe/">ELISENCE Universe</a><a href="/concept.html#demo">Try the appointment-sharing demo</a><a href="https://elisence.com/privacy.html">Privacy</a></footer>
