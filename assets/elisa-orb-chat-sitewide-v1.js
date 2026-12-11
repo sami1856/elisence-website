@@ -31,6 +31,12 @@ function parkingPoint(w,h){
  }
  let y=clamp(Math.min(h-54,Math.max(mobile.matches?93:105,top+SIZE/2+driftY()+9)),h);
  let x=w-(mobile.matches?56:67);
+ // The homepage has its own desktop parking point; keep other pages and mobile unchanged.
+ const homeBrand=document.querySelector('[data-home-elisa-brand]');
+ if(homeBrand&&window.matchMedia('(min-width: 960px)').matches){
+  const brand=homeBrand.getBoundingClientRect();
+  x=Math.max(67,(brand.left+brand.right)/2-stage.getBoundingClientRect().left);
+ }
  // Keep the full path away from fixed desktop navigation on the right.
  const rail=document.querySelector('.universe-orbit-nav,.people-orbit-nav');
  if(rail&&getComputedStyle(rail).position==='fixed'){
