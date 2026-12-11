@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#061225">
+<title>Zero Trust Architecture | ELISENCE</title>
+<meta name="description" content="How ELISENCE is designing identity, consent, purpose and carefully scoped access into its digital health architecture.">
+<link rel="canonical" href="https://elisence.com/zero-trust/">
+<meta property="og:title" content="Zero Trust Architecture | ELISENCE">
+<meta property="og:description" content="Trust is earned. Never assumed.">
+<meta property="og:image" content="https://elisence.com/zero-trust/hero.webp">
+<link rel="icon" href="/for-people/media/emblem.png">
+<style>
+:root{color-scheme:dark;--ink:#061123;--ink2:#0a203b;--text:#f1f8ff;--soft:#c1d6ec;--blue:#8cdaff;--rule:#274f78}
+*,*::before,*::after{box-sizing:border-box}html{scroll-padding-top:1rem}
+body{margin:0;min-width:280px;color:var(--text);background:radial-gradient(ellipse at 64% 4%,#102b51 0%,transparent 30rem),radial-gradient(ellipse at 10% 52%,#0a1d39,transparent 37rem),var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}a:focus-visible{outline:2px solid #bbecff;outline-offset:4px}
+.wrap{width:min(100% - 2rem,72rem);margin-inline:auto}
+.skip{position:fixed;z-index:5;top:1rem;left:1rem;padding:.55rem 1rem;border-radius:1rem;background:#103c6a;transform:translateY(-220%)}.skip:focus{transform:none}
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:76px;padding-block:.55rem}
+.brand{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;text-decoration:none;letter-spacing:.17em;font-size:clamp(.78rem,2.6vw,1rem);font-weight:800}.brand img{display:block;border-radius:.3rem}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.45rem .85rem;text-decoration:none;border:1px solid #376994;border-radius:999px;background:#0b2440;color:#e2f3ff;font-size:.86rem;box-shadow:0 7px 17px -13px #39a9ff;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.hero{display:grid;gap:clamp(1.3rem,4vw,3rem);align-items:center;padding-block:clamp(1.2rem,4.5vw,3.5rem) clamp(1.4rem,3.5vw,2.8rem)}
+.kicker{display:block;color:var(--blue);font-weight:750;font-size:.76rem;letter-spacing:.14em;line-height:1.4;text-transform:uppercase;margin:0 0 .65rem}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.11;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.4vw,5.35rem);letter-spacing:-.067em}
+h2{font-size:clamp(1.9rem,4.35vw,3.35rem);letter-spacing:-.045em}
+h3{font-size:clamp(1.12rem,2.35vw,1.45rem);letter-spacing:-.015em}
+.hero-claim{margin-top:.9rem;font-size:clamp(1.22rem,2.3vw,1.7rem);font-weight:680;color:#d7efff;line-height:1.3}.hero-sub{margin-top:.65rem;color:var(--soft)}
+.hero-art{overflow:hidden;border-radius:clamp(1em,3vw,1.7em);border:1px solid #3a6e96;background:#071427;box-shadow:0 24px 52px -32px #2499f6,0 0 30px -24px #86d8ff}
+.hero-art img{display:block;width:100%;height:auto}
+.hero-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.layout{display:grid;gap:clamp(1.4rem,4.8vw,3.9rem);padding-block:.5rem 4rem}
+.grid,.intro,.outro,.practice-grid{display:grid;gap:clamp(.75rem,2.3vw,1.3rem)}
+.section-head{margin:0 0 1rem}.section-head p{margin-top:.65rem;color:var(--soft);max-width:64ch}
+.panel,.mini,.closing{position:relative;min-width:0;border:1px solid var(--rule);border-radius:clamp(.95rem,2.4vw,1.5rem);padding:clamp(1rem,3vw,1.65rem);background:radial-gradient(ellipse at 12% 0,#12345b,transparent 70%),linear-gradient(150deg,#0d243e,#081a2e);box-shadow:0 15px 30px -23px #258dff,inset 0 1px 0 #99dbff16;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.panel.intro-lead{background:radial-gradient(ellipse at 90% 0,#16416c,transparent 68%),#0a1d35}.panel p,.mini p{margin-top:.72rem;color:var(--soft)}.panel p>strong{color:#e8f6ff}
+.framework .panel{border-top-color:#427eb1}.framework .panel h3{margin-bottom:.13rem}.framework .panel p:first-of-type{font-weight:650;color:#e3f3ff}
+.framework .fail{background:radial-gradient(ellipse at 95% 100%,#133c66,transparent 65%),#0a1e36}
+.practice{padding:clamp(1.1rem,3.5vw,2.2rem);background:radial-gradient(ellipse at 80% 15%,#153d67,transparent 60%),#091d34}.practice-grid{margin-top:.85rem;align-items:start}
+.scope{margin:0;display:grid;gap:.55rem;padding:0}.scope div{padding:.68rem .8rem;border:1px solid #315d86;border-radius:.8rem;background:#0a1d36;box-shadow:0 8px 16px -13px #398df3}.scope dt{color:var(--blue);font-size:.77rem;font-weight:740}.scope dd{margin:0;color:var(--text);font-size:.94rem}
+.mini{padding:1.05rem 1.15rem;background:linear-gradient(155deg,#102e4d,#0a1c33)}.mini h3{font-size:1.13rem}
+.closing{text-align:center;padding:clamp(1.4rem,5vw,3rem);background:radial-gradient(ellipse at 50% 110%,#164578,transparent 73%),#09213a}.closing p{line-height:1.55}.closing .brand-line{margin-top:1rem;color:var(--blue);letter-spacing:.18em;font-weight:850;font-size:.8rem}.closing .signoff{margin-top:.35rem;color:#d4e9ff}
+footer{padding:0 0 2rem;display:flex;flex-wrap:wrap;gap:.7rem 1rem;justify-content:space-between;color:var(--soft);font-size:.84rem}footer nav{display:flex;flex-wrap:wrap;gap:1rem}footer a{text-underline-offset:.18em}
+@media(min-width:680px){.grid,.intro,.outro,.practice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.framework .fail{grid-column:1/-1}.practice-grid{grid-template-columns:1.15fr .85fr}.audiences .mini:last-child{grid-column:1/-1}}
+@media(min-width:900px){.hero{grid-template-columns:.9fr 1.1fr}.audiences{grid-template-columns:repeat(6,minmax(0,1fr))}.audiences .mini{grid-column:span 2}.audiences .mini:nth-last-child(-n+2){grid-column:span 3}}
+@media(hover:hover){.panel:hover,.mini:hover,.pill:hover{transform:translateY(-3px);border-color:#639fd0;box-shadow:0 19px 36px -21px #279dff,inset 0 1px 0 #92daff26}}
+.pill:active{transform:scale(1.035);border-color:#94d9ff;box-shadow:0 15px 22px -12px #289fff}
+@media(prefers-reduced-motion:reduce){.panel,.mini,.pill{transition:none;transform:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="wrap site-head"><a class="brand" href="/" aria-label="ELISENCE home"><img src="/for-people/media/emblem.png" width="30" height="30" alt="">ELISENCE</a><a href="/" class="pill"><span aria-hidden="true">‹</span> Back to Home</a></header>
+<main class="wrap" id="content">
+<header class="hero">
+  <div><p class="kicker">ELISENCE · Security by Design</p><h1>Zero Trust Architecture</h1><p class="hero-claim">Trust is earned. Never assumed.</p><p class="hero-sub">Protecting identity. Respecting privacy. Governing access.</p>
+  <nav class="hero-links" aria-label="On this page"><a class="pill" href="#framework">Trust Framework</a><a class="pill" href="#practice">Security in Practice</a></nav></div>
+  <figure class="hero-art"><img src="./hero.webp" width="1536" height="1024" fetchpriority="high" alt="Only one authorised health summary is illuminated; the other records remain behind a glass boundary."></figure>
+</header>
+<div class="layout">
+  <div class="intro">
+    <section class="panel intro-lead" aria-labelledby="foundation"><h2 id="foundation">Security is designed into the architecture from the beginning.</h2>
+    <p>Health information is among the most personal and sensitive information an individual can possess. Protecting it requires more than passwords, firewalls or conventional security boundaries. It requires an architecture in which identity, authority, consent and purpose are fundamental to every access decision.</p>
+<p>At ELISENCE, Zero Trust is a foundational engineering principle shaping the development of our global digital health, wellbeing and care ecosystem.</p></section>
+    <section class="panel" aria-labelledby="conventional"><h2 id="conventional">Beyond Conventional Security</h2>
+    <p>Traditional security models often focus on protecting the perimeter of a system. ELISENCE takes a resource-centred and identity-driven approach, designed to protect information and services regardless of where an access request originates.</p>
+<p>A recognised identity, an authenticated session, a professional role or an established relationship represents only one part of an access decision.</p>
+<p>Our architecture is designed to evaluate the authority, context and purpose of a request before granting access to protected resources.</p></section>
+  </div>
+  <section id="framework" aria-labelledby="framework-title"><header class="section-head"><p class="kicker">01 · Architecture</p><h2 id="framework-title">The ELISENCE Trust Framework</h2></header>
+    <div class="grid framework"><article class="panel"><span class="kicker" aria-hidden="true">01</span><h3>Identity &amp; Digital Passport</h3><p>The ELISENCE Passport architecture provides a foundation for identity verification, session validation, authentication assurance and access governance.</p>
+<p>Identity establishes who is requesting access. Authorisation determines what that identity is permitted to do.</p>
+<p>Together, these principles support accountable interactions between individuals, healthcare professionals, organisations, applications and connected services.</p></article>
+<article class="panel"><span class="kicker" aria-hidden="true">02</span><h3>Deny by Default</h3><p>Access to protected resources requires explicit authorisation.</p>
+<p>Our deny-by-default approach is designed to establish clear security boundaries, granting access when the applicable identity, permission and policy requirements are satisfied.</p>
+<p>Where additional verification is required, the architecture supports stronger authentication and further security checks.</p></article>
+<article class="panel"><span class="kicker" aria-hidden="true">03</span><h3>Least-Privilege Access</h3><p>Access should be proportionate to the task being performed.</p>
+<p>ELISENCE is designed around granular permissions that consider the role of the requester, the requested information, the intended action and the applicable access conditions.</p>
+<p>This approach helps limit unnecessary exposure of sensitive information while supporting meaningful healthcare and care-related collaboration.</p></article>
+<article class="panel"><span class="kicker" aria-hidden="true">04</span><h3>Consent &amp; Purpose</h3><p>Personal information deserves meaningful governance.</p>
+<p>Our architecture is designed to incorporate consent, authorised purpose and applicable policy into sensitive access decisions.</p>
+<p>Information sharing is structured around who requires access, what information is needed, why it is needed, what actions are permitted and how long the authorisation remains valid.</p></article>
+<article class="panel"><span class="kicker" aria-hidden="true">05</span><h3>Connections &amp; Service Authorisation</h3><p>Human relationships and information access are distinct.</p>
+<p>Within the ELISENCE ecosystem, a connection with a family member, healthcare professional, caregiver or organisation is designed to remain separate from authorisation to access protected health information.</p>
+<p>This separation supports meaningful relationships while preserving individual privacy and appropriate professional boundaries.</p></article>
+<article class="panel"><span class="kicker" aria-hidden="true">06</span><h3>Accountability &amp; Auditability</h3><p>Trustworthy digital healthcare requires accountable decisions.</p>
+<p>ELISENCE is developing security governance mechanisms designed to support traceable access decisions, structured audit evidence, permission management and the review of sensitive activities.</p>
+<p>Our objective is to make security decisions understandable, verifiable and accountable.</p></article>
+<article class="panel fail"><span class="kicker" aria-hidden="true">07</span><h3>Fail-Closed Security</h3><p>When the required security conditions cannot be established, the architecture is designed to protect the resource by withholding access.</p>
+<p>This principle helps preserve security boundaries when identity, permissions, session validity or policy requirements cannot be adequately verified.</p></article></div>
+  </section>
+  <section class="panel practice" id="practice" aria-labelledby="practice-title"><p class="kicker">02 · Illustrative example</p><h2 id="practice-title">Security in Practice</h2>
+  <div class="practice-grid"><div><p>Imagine an individual who wishes to share a glucose summary with their healthcare professional.</p>
+<p>Through the ELISENCE access governance model, authorisation can be defined around a specific professional, a particular category of information, an approved healthcare purpose and a defined period of access.</p>
+<p>Other personal information remains outside the scope of that authorisation.</p>
+<p>This illustrates our approach to digital healthcare: meaningful collaboration through precise, purpose-driven access.</p></div>
+  <dl class="scope"><div><dt>Who</dt><dd>A specific healthcare professional</dd></div><div><dt>What</dt><dd>Only the glucose summary</dd></div><div><dt>Why</dt><dd>An approved healthcare purpose</dd></div><div><dt>For how long</dt><dd>A defined access period</dd></div></dl></div></section>
+  <section aria-labelledby="audiences-title"><header class="section-head"><p class="kicker">03 · Who it supports</p><h2 id="audiences-title">Designed for Individuals. Engineered for Institutions.</h2><p>ELISENCE is developing its Zero Trust architecture to support a diverse global ecosystem:</p></header>
+  <div class="grid audiences"><article class="mini"><h3>Individuals and families</h3><p>Privacy, meaningful control over information sharing and clearly defined access boundaries.</p></article>
+<article class="mini"><h3>Healthcare professionals and hospitals</h3><p>Role-aware access, professional accountability and purpose-driven information governance.</p></article>
+<article class="mini"><h3>Governments and public health organisations</h3><p>A foundation for policy-driven access, regional governance and accountable digital infrastructure.</p></article>
+<article class="mini"><h3>Universities and research institutions</h3><p>Purpose-specific information access, data minimisation and governed research collaboration.</p></article>
+<article class="mini"><h3>Connected technologies and AI services</h3><p>Defined trust boundaries between applications, devices, intelligent services and protected information.</p></article></div></section>
+  <div class="outro">
+    <section class="panel" aria-labelledby="borders-title"><h2 id="borders-title">Security Without Borders</h2><p>As ELISENCE develops across languages, regions and healthcare environments, our Zero Trust principles provide a common foundation for identity, access and information governance.</p>
+<p>Together with our Region-Aware architecture and multilingual accessibility strategy, this foundation supports our vision of responsible, inclusive and globally scalable digital healthcare.</p></section>
+    <section class="panel" aria-labelledby="evidence-title"><h2 id="evidence-title">Engineering Trust Through Evidence</h2><p>Our security development approach combines architectural design, policy enforcement, structured testing and technical verification.</p>
+<p>Security capabilities are progressively implemented, evaluated and validated throughout the development lifecycle.</p>
+<p>Our ambition is to build an ecosystem where technological innovation and the protection of human dignity advance together.</p></section>
+  </div>
+  <section class="closing" aria-label="ELISENCE commitment"><p>Because healthcare begins with trust — and trust deserves protection.</p><p class="brand-line">ELISENCE</p><p class="signoff">Security by Design. Privacy by Principle. Trust through Verification.</p></section>
+</div>
+</main>
+<footer class="wrap"><span>ELISENCE · Zero Trust Architecture</span><nav aria-label="Footer"><a href="/">Home</a><a href="/for-people/">For People</a><a href="/for-institutions/">For Institutions</a></nav></footer>
+</body>
+</html>

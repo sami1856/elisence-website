@@ -520,6 +520,7 @@
       transition: transform .19s ease, box-shadow .19s ease, border-color .19s ease;
     }
     .hero-feature-key > span { margin-top: .6em; }
+    a.hero-feature-key { cursor: pointer; text-decoration: none; }
     .hero-feature-key:is(:active, :focus-visible, .is-pressed) {
       transform: translateY(-2px) scale(1.09);
       border-color: #b8ecff;
@@ -672,7 +673,7 @@
       </p>
 
       <div class="hero-feature-keys" role="group" aria-label="ELISENCE platform features">
-        <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Zero Trust"><span aria-hidden="true">Zero<br>Trust</span></button>
+        <a class="hero-feature-key" href="/zero-trust/" aria-label="Zero Trust"><span aria-hidden="true">Zero<br>Trust</span></a>
         <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Eight Languages"><span aria-hidden="true">Eight<br>Languages</span></button>
         <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Region-Aware"><span aria-hidden="true">Region-<br>Aware</span></button>
       </div>
