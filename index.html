@@ -490,7 +490,7 @@
       justify-content: center;
       gap: clamp(.70rem, 3.8vw, 1.4rem);
       max-width: 100%;
-      margin: 0 auto clamp(.9rem, 3.2vw, 1.35rem);
+      margin: .2rem auto clamp(.8rem, 2.5vw, 1.1rem);
     }
     .hero-feature-key {
       box-sizing: border-box;
@@ -520,7 +520,7 @@
       transition: transform .19s ease, box-shadow .19s ease, border-color .19s ease;
     }
     .hero-feature-key > span { margin-top: .6em; }
-    .hero-feature-key:is(:active, :focus-visible) {
+    .hero-feature-key:is(:active, :focus-visible, .is-pressed) {
       transform: translateY(-2px) scale(1.09);
       border-color: #b8ecff;
       box-shadow: inset 0 0 11px #b2e7ff73, 0 12px 24px -5px #278fffcc, 0 5px 21px -5px #88e6ffd6;
@@ -556,13 +556,6 @@
   <!-- ══ HERO ══════════════════════════════════════════ -->
   <main id="main">
     <section class="hero" aria-labelledby="hero-slogan">
-
-      <div class="hero-feature-keys" role="group" aria-label="ELISENCE platform features">
-        <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Zero Trust"><span aria-hidden="true">Zero<br>Trust</span></button>
-        <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Eight Languages"><span aria-hidden="true">Eight<br>Languages</span></button>
-        <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Region-Aware"><span aria-hidden="true">Region-<br>Aware</span></button>
-      </div>
-
 
       <!-- ═══════════════════════════════════════════════════
            ORBITAL SYSTEM — back ring → orb → front ring
@@ -678,6 +671,11 @@
         A digital health ecosystem for people, care teams and institutions.
       </p>
 
+      <div class="hero-feature-keys" role="group" aria-label="ELISENCE platform features">
+        <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Zero Trust"><span aria-hidden="true">Zero<br>Trust</span></button>
+        <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Eight Languages"><span aria-hidden="true">Eight<br>Languages</span></button>
+        <button type="button" class="hero-feature-key" aria-disabled="true" aria-label="Region-Aware"><span aria-hidden="true">Region-<br>Aware</span></button>
+      </div>
       <a class="hero-explainer-link" href="/what-is-elisence/">What is ELISENCE?</a>
 
       <!-- Route portals -->
@@ -789,5 +787,41 @@
     })();
   </script>
 
+<script id="homepage-feature-orb-touch">
+  (() => {
+    const row = document.querySelector('.hero-feature-keys');
+    if (!row) return;
+    const dwell = 360;
+    let orb = null;
+    let activePointer = null;
+    let start = 0;
+    let timer = null;
+    const clear = () => {
+      window.clearTimeout(timer);
+      if (orb) orb.classList.remove('is-pressed');
+      orb = null;
+      activePointer = null;
+    };
+    row.addEventListener('pointerdown', event => {
+      if (event.pointerType !== 'touch' && event.pointerType !== 'pen') return;
+      const target = event.target instanceof Element && event.target.closest('.hero-feature-key');
+      if (!target || !row.contains(target)) return;
+      clear();
+      orb = target;
+      activePointer = event.pointerId;
+      start = performance.now();
+      orb.classList.add('is-pressed');
+    }, { passive: true });
+    window.addEventListener('pointerup', event => {
+      if (event.pointerId !== activePointer) return;
+      activePointer = null;
+      timer = window.setTimeout(clear, Math.max(140, dwell - (performance.now() - start)));
+    }, { passive: true });
+    window.addEventListener('pointercancel', event => {
+      if (event.pointerId === activePointer) clear();
+    }, { passive: true });
+    window.addEventListener('blur', clear);
+  })();
+</script>
 <script defer src="/assets/elisa-orb-chat-sitewide-v1.js?updated=2e56cb167ec4"></script></body>
 </html>
