@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#061225">
+<meta name="description" content="One digital health ecosystem, designed around different jurisdictions, local healthcare environments and language preferences.">
+<link rel="canonical" href="https://elisence.com/region-aware/">
+<meta property="og:image" content="https://elisence.com/region-aware/globe.webp?asset=region-v1">
+<link rel="icon" href="/for-people/media/emblem.png">
+<title>Region-Aware Architecture | ELISENCE</title>
+<style>
+:root{color-scheme:dark;--ink:#071328;--blue:#84d8ff;--text:#f0f8ff;--soft:#bad0e9}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#061225;color:#f0f8ff;color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:calc(100% - 36px);max-width:950px;margin:0 auto;padding:26px 0 40px}
+figure{margin:0 auto 22px;width:100%;max-width:660px;border:1px solid #3676a7;border-radius:22px;overflow:hidden;background:#091b35;box-shadow:0 18px 34px -20px #167cff,0 0 24px -15px #73d9ff}
+img{display:block;width:100%;height:auto}
+header{text-align:center;max-width:720px;margin:0 auto 28px}
+p,h1,h2{margin:0}
+.eyebrow{color:#8fd9ff;font-size:.69rem;font-weight:740;letter-spacing:.165em;line-height:1.38;text-transform:uppercase;margin:0 0 9px}
+h1{font-size:clamp(2.2rem,6.6vw,4.4rem);line-height:1.02;letter-spacing:-.052em;margin:0 0 10px}
+.claim{font-size:clamp(1.13rem,3.4vw,1.83rem);font-weight:730;letter-spacing:-.023em;color:#e1f3ff;line-height:1.22;text-wrap:balance}
+.tag{margin:9px auto 0;color:#bad0e9;color:var(--soft);font-size:.92rem;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;list-style:none;margin:0 auto;padding:0;max-width:720px}
+.cards li{min-width:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;min-height:91px;padding:10px 9px;text-align:center;border:1px solid #407aa9;border-radius:15px;background:#0d2948;background:radial-gradient(ellipse at 17% 0%,#22618d 0%,transparent 68%),linear-gradient(152deg,#153c5e,#081a31);box-shadow:inset 0 1px 0 #88d4ff42,0 12px 20px -15px #258bff;transition:transform .2s ease,box-shadow .2s ease}
+.cards svg{color:#8dd8ff;filter:drop-shadow(0 2px 5px #247ad888)}
+.cards h2{font-size:.96rem;line-height:1.18;font-weight:690;overflow-wrap:normal;text-wrap:balance}
+@media(min-width:600px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards li{min-height:109px}}
+@media(hover:hover){.cards li:hover{transform:translateY(-3px) scale(1.025);box-shadow:inset 0 1px 0 #88d4ff65,0 15px 25px -13px #268dff}}
+@media(prefers-reduced-motion:reduce){.cards li{transition:none;transform:none!important}}
+
+html{scroll-padding-top:1.15rem}
+a:focus-visible{outline:2px solid #b9eaff;outline-offset:4px}
+main{max-width:1120px;padding-top:18px}
+figure{max-width:730px}
+.hero-heading{max-width:760px}
+.site-header,.site-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:calc(100% - 36px);max-width:1120px;margin:0 auto;padding:12px 0;color:var(--soft)}
+.site-brand,.home-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;color:var(--text)}
+.site-brand{font-size:.84rem;font-weight:800;letter-spacing:.16em}.site-brand img{width:26px;height:26px;border-radius:4px}
+.home-link{padding:6px 13px;border:1px solid #376994;border-radius:999px;background:#0b2440;font-size:.85rem;box-shadow:0 8px 16px -12px #43b2ff;transition:box-shadow .2s,transform .2s}
+.site-footer{border-top:1px solid #29517b;padding-block:1rem 1.8rem;font-size:.84rem}.site-footer nav{display:flex;flex-wrap:wrap;gap:14px}.site-footer a{text-underline-offset:.2em;color:var(--soft)}
+.cards li{padding:0}.cards a{display:flex;justify-content:center;align-items:center;flex-direction:column;gap:7px;width:100%;min-height:91px;padding:10px 8px;border-radius:inherit;color:inherit;text-decoration:none}.cards a:active,.home-link:active{box-shadow:0 10px 22px -8px #47acff;transform:scale(1.018)}
+@media(min-width:600px){.cards a{min-height:109px}}
+@media(hover:hover){.home-link:hover{transform:translateY(-2px);box-shadow:0 11px 19px -9px #47acff}}
+.copy-layout{display:grid;gap:clamp(18px,3.5vw,42px);margin-top:clamp(28px,6vw,68px)}
+.panel-grid,.travel,.subgrid{display:grid;gap:clamp(13px,2.3vw,22px)}
+.panel,.subcard{padding:clamp(15px,3vw,28px);min-width:0;border:1px solid #315c87;border-radius:clamp(15px,2.5vw,24px);background:radial-gradient(ellipse at 15% 0%,#15365d,transparent 71%),#091c32;box-shadow:0 16px 30px -23px #279bff,inset 0 1px 0 #82d0ff21;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.panel h2,.copy-group>h2{font-size:clamp(1.45rem,4.3vw,2.5rem);line-height:1.14;letter-spacing:-.04em}
+.panel h3,.subcard h3{font-size:clamp(1.09rem,2.5vw,1.34rem);line-height:1.24;letter-spacing:-.018em;margin:0 0 .42rem}
+.panel p,.subcard p,.copy-group>p{margin-top:.70rem;color:var(--soft);line-height:1.62;max-width:75ch}.number{font-size:.68rem;font-weight:780;letter-spacing:.14em;color:var(--blue);margin:0 0 .4rem}
+.copy-group>h2{margin-bottom:1rem}.copy-group>p{margin-top:1rem}
+.practice{background:radial-gradient(ellipse at 95% 15%,#174a75,transparent 72%),#091d34}.travel{margin:1rem 0}.travel .subcard{padding:.8rem 1rem}.travel b{display:block;color:var(--blue);font-size:.75rem}.travel span{display:block;color:var(--text);font-size:.92rem}
+.closing{text-align:center;background:radial-gradient(ellipse at 50% 110%,#174a77,transparent 75%),#0a213a}.closing p{margin-inline:auto}.commitment{display:flex;justify-content:center;gap:.44rem .85rem;flex-wrap:wrap;padding:.4rem 0;color:var(--text)!important;font-weight:680}
+.closing .wordmark{margin-top:1.2rem;color:var(--blue);font-weight:800;letter-spacing:.16em;font-size:.85rem}
+@media(min-width:680px){.panel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-column:1/-1}.travel{grid-template-columns:repeat(2,minmax(0,1fr))}.subgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:920px){.travel{grid-template-columns:repeat(4,minmax(0,1fr))}.principles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(hover:hover){.panel:hover,.subcard:hover{transform:translateY(-2px);border-color:#558bb4;box-shadow:0 19px 31px -21px #2e9eff,inset 0 1px 0 #9bd8ff27}}
+@media(prefers-reduced-motion:reduce){.panel,.subcard,.home-link,.cards a{transition:none!important;transform:none!important}}
+
+</style></head>
+<body><header class="site-header"><a class="site-brand" href="/" aria-label="ELISENCE home"><img src="/for-people/media/emblem.png" width="26" height="26" alt="">ELISENCE</a><a class="home-link" href="/">‹ Back to Home</a></header><main>
+<figure><img src="./globe.webp?asset=region-v1" fetchpriority="high" width="1536" height="1024" alt="A luminous blue globe with distinct regional networks and a separate speech bubble." /></figure>
+<header class="hero-heading"><p class="eyebrow">ELISENCE Global Architecture</p><h1>Region-Aware Architecture</h1><p class="claim">One Ecosystem. Many Jurisdictions.</p><p class="tag">Global by vision. Regional by design. Human by purpose.</p></header>
+<ul class="cards" aria-label="Six parts of the architecture"><li><a href="#policy"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5-2.6 8-6.1 8-11V5l-8-3-8 3v6c0 4.9 3 8.4 8 11Z"/><path d="m8.5 11.5 2.4 2.4 4.7-4.8"/></svg><h2>Regional Governance</h2></a></li>
+<li><a href="#sovereignty"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="3.1"/><path d="M4.5 5.5v6c0 1.7 3.4 3.1 7.5 3.1s7.5-1.4 7.5-3.1v-6M4.5 11.5v6c0 1.7 3.4 3.1 7.5 3.1s7.5-1.4 7.5-3.1v-6"/></svg><h2>Data Sovereignty</h2></a></li>
+<li><a href="#jurisdiction"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.6 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.6-3.6-9S9.6 5.5 12 3Z"/></svg><h2>Jurisdiction</h2></a></li>
+<li><a href="#global-infrastructure"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v5m-7 4v-2.3c0-.9.7-1.7 1.7-1.7h10.6c1 0 1.7.8 1.7 1.7v2.3"/></svg><h2>Global Infrastructure</h2></a></li>
+<li><a href="#languages"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M9 3v3m3 0c-.6 4.8-3.1 8.3-7.6 10.5M6.2 9c1.1 2.8 2.6 4.9 4.1 6.2M13 21l4.2-9 4.2 9m-7-2.9H20"/></svg><h2>Local Accessibility</h2></a></li>
+<li><a href="#healthcare"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8.5c0 4.5-5.8 9.3-9 11.5-3.2-2.2-9-7-9-11.5a4.6 4.6 0 0 1 9-1.4 4.6 4.6 0 0 1 9 1.4Z"/><path d="M5 12h3l1.6-2.3 2.5 4.8 1.7-2.5H19"/></svg><h2>Clinical Context</h2></a></li></ul>
+
+<div class="copy-layout">
+<div class="panel-grid"><section class="panel " id="overview" aria-labelledby="overview-title"><h2 id="overview-title">Understanding the context</h2><p>Healthcare is universal. The environments in which healthcare is delivered are diverse.</p>
+<p>Every country has its own healthcare systems, regulatory frameworks, professional standards, cultural expectations and approaches to information governance.</p>
+<p>At ELISENCE, we believe that a truly global digital health ecosystem must be designed with these differences at its foundation.</p>
+<p>Region-Aware architecture is a core engineering principle of ELISENCE, shaping how our ecosystem is being developed to serve individuals, healthcare professionals, institutions and communities across the world.</p></section>
+<section class="panel " id="global-infrastructure" aria-labelledby="global-infrastructure-title"><h2 id="global-infrastructure-title">One Global Ecosystem, Locally Contextualised</h2><p>ELISENCE brings together health, wellbeing, care, artificial intelligence and connected technologies within a unified ecosystem.</p>
+<p>Our Region-Aware approach is designed to combine the advantages of a global technology platform with the flexibility required by different healthcare environments.</p>
+<p>Rather than treating the world as a single regulatory or operational environment, ELISENCE is developing an architecture that recognises regional differences and supports jurisdiction-specific configuration.</p>
+<p>The vision is one connected ecosystem, capable of adapting responsibly to the environments in which it operates.</p></section></div>
+<section id="framework" class="copy-group" aria-labelledby="framework-title"><p class="eyebrow">Architecture</p><h2 id="framework-title">The ELISENCE Regional Framework</h2><div class="panel-grid"><article class="panel" id="jurisdiction"><div class="number" aria-hidden="true">01</div><h3>Jurisdiction-Aware Intelligence</h3><p>A person’s nationality, country of residence, physical location, preferred language and applicable healthcare jurisdiction are distinct aspects of their identity and circumstances.</p>
+<p>ELISENCE is designed to recognise these distinctions.</p>
+<p>Our architecture separates geographical context from identity, language preferences, service authorisation and information governance.</p>
+<p>This approach provides a foundation for more precise, context-aware digital health services.</p></article>
+<article class="panel" id="sovereignty"><div class="number" aria-hidden="true">02</div><h3>Data Sovereignty &amp; Residency</h3><p>Health information deserves careful governance, wherever it is created, stored or processed.</p>
+<p>ELISENCE is developing its infrastructure to support region-specific data hosting, controlled information flows and jurisdiction-aware processing arrangements.</p>
+<p>Our approach considers data residency, authorised access, processing purposes and applicable requirements for cross-border information transfers.</p>
+<p>The objective is to provide a flexible foundation for responsible information governance across different national and institutional environments.</p></article>
+<article class="panel" id="policy"><div class="number" aria-hidden="true">03</div><h3>Regional Policy &amp; Regulatory Adaptability</h3><p>Healthcare regulations, professional responsibilities and service requirements vary across jurisdictions.</p>
+<p>The ELISENCE architecture is designed to accommodate region-specific policies and service configurations.</p>
+<p>Individual capabilities can be governed according to their intended purpose, applicable regulatory requirements, institutional arrangements and authorised deployment conditions.</p>
+<p>This modular approach supports the progressive introduction of services into different healthcare environments.</p></article>
+<article class="panel" id="medical"><div class="number" aria-hidden="true">04</div><h3>Independent Medical Capability Governance</h3><p>Different digital health capabilities may have different clinical, technical and regulatory requirements.</p>
+<p>ELISENCE is developing an architecture in which medical capabilities can be governed independently.</p>
+<p>Diabetes intelligence, medical intelligence, connected care and other health-related services can be evaluated according to their specific purpose, applicable jurisdiction and authorisation requirements.</p>
+<p>This approach supports controlled, evidence-led development and responsible regional deployment.</p></article>
+<article class="panel" id="healthcare"><div class="number" aria-hidden="true">05</div><h3>Local Healthcare Context</h3><p>Healthcare extends beyond technology.</p>
+<p>Clinical pathways, measurement conventions, healthcare terminology, professional roles and care delivery models may differ between countries and institutions.</p>
+<p>ELISENCE aims to support locally relevant configurations that reflect the healthcare environments in which its services are introduced.</p>
+<p>Our ambition is to bring global technological innovation closer to local healthcare needs.</p></article>
+<article class="panel" id="languages"><div class="number" aria-hidden="true">06</div><h3>Language &amp; Cultural Accessibility</h3><p>Language is an essential part of accessible healthcare.</p>
+<p>ELISENCE is being developed to support eight languages:</p>
+<p>English, Persian, Arabic, Turkish, Romanian, Albanian, Spanish and Greek.</p>
+<p>Language preferences are designed to remain independent of nationality, physical location and service jurisdiction.</p>
+<p>This principle supports a more inclusive experience for individuals living, working or travelling across different countries.</p>
+<p>Together with ELISA, our intelligent multilingual companion in development, we aim to make digital health more accessible, understandable and personally meaningful.</p></article>
+<article class="panel wide" id="zero-trust-regions"><div class="number" aria-hidden="true">07</div><h3>Zero Trust Across Regions</h3><p>Regional awareness and security are interconnected.</p>
+<p>The ELISENCE Region-Aware architecture is being developed alongside our Zero Trust principles, identity governance and purpose-driven access framework.</p>
+<p>Access decisions are designed to consider verified identity, authorised purpose, applicable permissions and relevant regional policies.</p>
+<p>This provides a common security foundation across diverse operational environments.</p><p><a href="/zero-trust/">Explore Zero Trust Architecture</a></p></article></div></section>
+<section class="panel practice" id="practice" aria-labelledby="practice-title"><h2 id="practice-title">Region-Aware in Practice</h2><p>Imagine a person living in the United Kingdom, travelling to Qatar and choosing to interact with ELISENCE in Persian.</p><div class="travel" aria-label="Illustrative travel scenario"><div class="subcard"><b>Residence</b><span>United Kingdom</span></div><div class="subcard"><b>Current location</b><span>Qatar</span></div><div class="subcard"><b>Preferred language</b><span>Persian</span></div><div class="subcard"><b>Service jurisdiction</b><span>Applicable regional rules</span></div></div><p>Their preferred language, country of residence, current location and applicable service jurisdiction represent different aspects of their experience.</p>
+<p>The ELISENCE architectural model is designed to distinguish between these contexts.</p>
+<p>Language accessibility can remain personal, while sensitive healthcare services and information processing are governed by the applicable regional and authorisation requirements.</p>
+<p>This illustrates our vision for a global digital health ecosystem that respects both individual needs and local responsibilities.</p></section>
+<section class="copy-group" aria-labelledby="audiences-title"><p class="eyebrow">Who it supports</p><h2 id="audiences-title">Designed for People. Engineered for Nations.</h2><div class="subgrid"><article class="subcard"><h3>Individuals &amp; Families</h3><p>A more inclusive digital health experience that recognises language preferences, geographical circumstances and personal information boundaries.</p></article>
+<article class="subcard"><h3>Governments &amp; Ministries of Health</h3><p>A configurable technological foundation designed to support national healthcare priorities, regional information governance and responsible digital transformation.</p></article>
+<article class="subcard"><h3>Hospitals &amp; Healthcare Organisations</h3><p>An architecture intended to accommodate institutional policies, professional responsibilities, local clinical pathways and authorised information-sharing arrangements.</p></article>
+<article class="subcard"><h3>Universities &amp; Research Institutions</h3><p>A foundation for governed research collaboration, purpose-specific information access and region-sensitive data management.</p></article>
+<article class="subcard"><h3>Insurers &amp; Healthcare Partners</h3><p>A modular ecosystem designed to support authorised collaboration, clearly defined information boundaries and locally relevant service arrangements.</p></article></div></section>
+<section class="panel " id="collaboration" aria-labelledby="collaboration-title"><h2 id="collaboration-title">A Foundation for International Collaboration</h2><p>ELISENCE is being developed with an international vision spanning diverse healthcare environments across Europe, the Middle East, North America and beyond.</p>
+<p>We welcome collaboration with governments, healthcare organisations, universities, research institutions and technology partners to explore how digital health innovation can respond to local priorities.</p>
+<p>Our approach combines a shared technological foundation with region-specific evaluation, configuration and validation.</p>
+<p>Each regional deployment is intended to be assessed against its applicable legal, clinical, technical and institutional requirements.</p></section>
+<section class="copy-group" aria-labelledby="principles-title"><h2 id="principles-title">Three Principles. One Global Vision.</h2><div class="subgrid principles"><article class="subcard"><h3>Zero Trust</h3><p>Security, identity and access governance through verification.</p></article>
+<article class="subcard"><h3>Region-Aware</h3><p>Respect for jurisdiction, data sovereignty and local healthcare environments.</p></article>
+<article class="subcard"><h3>Eight Languages</h3><p>Accessibility across linguistic and cultural boundaries.</p></article></div><p>Together, these principles form a foundation for the global ELISENCE ecosystem.</p></section>
+<section class="panel closing" id="closing" aria-labelledby="closing-title"><h2 id="closing-title">Global Innovation. Local Responsibility.</h2><p>The future of digital healthcare belongs to ecosystems that understand the diversity of the world they serve.</p>
+<p>At ELISENCE, we are building towards a future where technological innovation can reach across borders while respecting the people, institutions and healthcare environments within them.</p><p class="commitment"><span>One ecosystem.</span><span>Many languages.</span><span>Many jurisdictions.</span></p><p>One shared commitment to human health and dignity.</p><p class="wordmark">ELISENCE</p><p>Global by Vision. Regional by Design. Human by Purpose.</p></section>
+</div></main><footer class="site-footer"><span>ELISENCE · Region-Aware Architecture</span><nav aria-label="Footer"><a href="/">Home</a><a href="/zero-trust/">Zero Trust</a><a href="/for-institutions/">For Institutions</a></nav></footer></body></html>
