@@ -20,6 +20,8 @@ const SIZE=62, THRESHOLD=8, TRAIL_MAX=22, SPACING=3.5, FADE=380;
 let width=0,height=0,x=0,y=0,baseX=0,baseY=0,pointer=null,points=[],released=0,canvasPainted=false;
 let began=performance.now(),initialized=false,frame=0,userPosition=false;
 const mobile=matchMedia('(max-width: 767px)');
+const homeDesktop=matchMedia('(min-width: 960px)');
+const homeBrand=document.querySelector('[data-home-elisa-brand]');
 const driftX=()=>mobile.matches?18:27;
 const driftY=()=>mobile.matches?13:19;
 function parkingPoint(w,h){
@@ -32,8 +34,7 @@ function parkingPoint(w,h){
  let y=clamp(Math.min(h-54,Math.max(mobile.matches?93:105,top+SIZE/2+driftY()+9)),h);
  let x=w-(mobile.matches?56:67);
  // The homepage has its own desktop parking point; keep other pages and mobile unchanged.
- const homeBrand=document.querySelector('[data-home-elisa-brand]');
- if(homeBrand&&window.matchMedia('(min-width: 960px)').matches){
+ if(homeBrand&&homeDesktop.matches){
   const brand=homeBrand.getBoundingClientRect();
   x=Math.max(67,(brand.left+brand.right)/2-stage.getBoundingClientRect().left);
  }
@@ -104,7 +105,8 @@ function openDemo(){
  dialog.showModal();setMorphOrigin();
  const room=Math.max(0,(innerWidth-dialog.offsetWidth)/2-20);
  // Open off-centre on wide screens so ELISA doesn't sit over the main headline.
- placeExpanded(innerWidth>=850?room:0,0);
+ const openLeft=homeBrand&&homeDesktop.matches;
+ placeExpanded(openLeft?-room:(innerWidth>=850?room:0),0);
  orb.setAttribute('data-expanded','');dialog.removeAttribute('data-measure');schedule();
 }
 const collapseTarget=dialog.querySelector('.close');
