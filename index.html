@@ -590,7 +590,7 @@
     .hero-glass-toggle:focus-visible { outline:2px solid #b5f4ff; outline-offset:0; }
     @media (prefers-reduced-motion:reduce) { .hero-glass-float { animation:none; } }
   </style>
-<script src="/media/home-glass-orbit-v1.js" defer></script>
+<script src="/media/home-glass-orbit-v2.js" defer></script>
   <style id="home-social-bubble-style">
     .home-footer-core { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.12rem .65rem; }
     .home-social-defs { position:absolute; width:0; height:0; pointer-events:none; }
@@ -646,16 +646,28 @@
             <radialGradient id="home-glass-orb" cx="26%" cy="18%" r="81%"><stop stop-color="#e0faff"/><stop offset=".25" stop-color="#51c8f2"/><stop offset=".58" stop-color="#163d67"/><stop offset=".84" stop-color="#092444"/><stop offset="1" stop-color="#4ca7d8"/></radialGradient>
             <linearGradient id="home-glass-rim" x2="100%" y2="100%"><stop stop-color="#e4fbff"/><stop offset=".5" stop-color="#3fa9e3"/><stop offset="1" stop-color="#92e7ff"/></linearGradient>
             <radialGradient id="home-glass-halo"><stop offset=".53" stop-color="#41c8ff" stop-opacity=".47"/><stop offset="1" stop-color="#41c8ff" stop-opacity="0"/></radialGradient>
+            <linearGradient id="home-wide-orbit-light" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#5edcff"/><stop offset=".46" stop-color="#b2f5ff"/><stop offset=".72" stop-color="#6cd8ff"/><stop offset="1" stop-color="#45baf8"/></linearGradient>
             <mask id="home-glass-occlusion" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><circle cx="762" cy="522" r="421" fill="black"/></mask>
           </defs>
           <g class="hero-glass-float">
             <g transform="rotate(-10.5 768 512)">
-              <image href="/media/home-glass-earth-v1.svg" width="1536" height="1024"/>
-              <g data-orbit-depth><g data-orbit-satellite transform="translate(790 690)">
-                <circle r="104" fill="url(#home-glass-halo)"/>
-                <circle r="70" fill="url(#home-glass-orb)" stroke="url(#home-glass-rim)" stroke-width="4"/>
-                <path d="M-53,-33 Q-26,-69 16,-62" fill="none" stroke="#e1faff" stroke-width="3" opacity=".53" stroke-linecap="round"/>
-                <g stroke="#e9fbff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <g mask="url(#home-glass-occlusion)" transform="translate(0 0)">
+                <g transform="translate(769 529) rotate(-8.6517)" fill="none" stroke-linecap="round">
+                  <path d="M-686 0 A686 212 0 0 1 686 0" stroke="#168dd8" stroke-width="22" opacity=".20"/>
+                  <path d="M-686 0 A686 212 0 0 1 686 0" stroke="#61d7ff" stroke-width="5.5" opacity=".8"/>
+                </g>
+              </g>
+              <image href="/media/home-glass-earth-ringless-v2.svg" width="1536" height="1024"/>
+              <g transform="translate(769 529) rotate(-8.6517)" fill="none" stroke-linecap="round">
+                <path d="M686 0 A686 212 0 0 1 -686 0" stroke="#1468dd" stroke-width="28" opacity=".18"/>
+                <path d="M686 0 A686 212 0 0 1 -686 0" stroke="#27b8f7" stroke-width="13" opacity=".43"/>
+                <path d="M686 0 A686 212 0 0 1 -686 0" stroke="url(#home-wide-orbit-light)" stroke-width="6.2"/>
+              </g>
+              <g data-orbit-depth><g data-orbit-satellite transform="translate(800 738)">
+                <circle r="137" fill="url(#home-glass-halo)"/>
+                <circle r="106" fill="url(#home-glass-orb)" stroke="url(#home-glass-rim)" stroke-width="5"/>
+                <path d="M-80,-48 Q-39,-103 25,-94" fill="none" stroke="#e1faff" stroke-width="3" opacity=".53" stroke-linecap="round"/>
+                <g stroke="#e9fbff" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="scale(1.30)">
                   <g data-orbit-icon="0"><path d="M0 29C-6 23-34 9-34-10C-34-32-9-36 0-19C9-36 34-32 34-10C34 9 6 23 0 29Z"/><path d="M-29 1h13l7-13 8 23 7-10h23"/></g>
                   <g data-orbit-icon="1" display="none"><path d="M-10-30h20v20h20v20H10v20h-20V10h-20v-20h20Z"/></g>
                   <g data-orbit-icon="2" display="none"><path d="M-24 26C-35 9-22-16 28-27C30 12 6 30-18 22M-28 31C-17 14-3 2 13-11"/></g>
