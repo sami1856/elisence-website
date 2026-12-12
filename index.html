@@ -590,7 +590,7 @@
     .hero-glass-toggle:focus-visible { outline:2px solid #b5f4ff; outline-offset:0; }
     @media (prefers-reduced-motion:reduce) { .hero-glass-float { animation:none; } }
   </style>
-<script src="/media/home-glass-orbit-v2.js" defer></script>
+<script src="/media/home-glass-orbit-v3.js" defer></script>
   <style id="home-social-bubble-style">
     .home-footer-core { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.12rem .65rem; }
     .home-social-defs { position:absolute; width:0; height:0; pointer-events:none; }
@@ -647,21 +647,21 @@
             <linearGradient id="home-glass-rim" x2="100%" y2="100%"><stop stop-color="#e4fbff"/><stop offset=".5" stop-color="#3fa9e3"/><stop offset="1" stop-color="#92e7ff"/></linearGradient>
             <radialGradient id="home-glass-halo"><stop offset=".53" stop-color="#41c8ff" stop-opacity=".47"/><stop offset="1" stop-color="#41c8ff" stop-opacity="0"/></radialGradient>
             <linearGradient id="home-wide-orbit-light" x1="0" y1="0" x2="100%" y2="100%"><stop stop-color="#5edcff"/><stop offset=".46" stop-color="#b2f5ff"/><stop offset=".72" stop-color="#6cd8ff"/><stop offset="1" stop-color="#45baf8"/></linearGradient>
-            <mask id="home-glass-occlusion" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><circle cx="762" cy="522" r="421" fill="black"/></mask>
+            <mask id="home-glass-occlusion" maskUnits="userSpaceOnUse" x="-220" y="-120" width="1976" height="1264"><rect x="-220" y="-120" width="1976" height="1264" fill="white"/><circle cx="762" cy="522" r="421" fill="black"/></mask>
           </defs>
           <g class="hero-glass-float">
             <g transform="rotate(-10.5 768 512)">
               <g mask="url(#home-glass-occlusion)" transform="translate(0 0)">
                 <g transform="translate(769 529) rotate(-8.6517)" fill="none" stroke-linecap="round">
-                  <path d="M-686 0 A686 212 0 0 1 686 0" stroke="#168dd8" stroke-width="22" opacity=".20"/>
-                  <path d="M-686 0 A686 212 0 0 1 686 0" stroke="#61d7ff" stroke-width="5.5" opacity=".8"/>
+                  <path d="M-710 0 A710 212 0 0 1 710 0" stroke="#168dd8" stroke-width="22" opacity=".20"/>
+                  <path d="M-710 0 A710 212 0 0 1 710 0" stroke="#61d7ff" stroke-width="5.5" opacity=".8"/>
                 </g>
               </g>
               <image href="/media/home-glass-earth-ringless-v2.svg" width="1536" height="1024"/>
               <g transform="translate(769 529) rotate(-8.6517)" fill="none" stroke-linecap="round">
-                <path d="M686 0 A686 212 0 0 1 -686 0" stroke="#1468dd" stroke-width="28" opacity=".18"/>
-                <path d="M686 0 A686 212 0 0 1 -686 0" stroke="#27b8f7" stroke-width="13" opacity=".43"/>
-                <path d="M686 0 A686 212 0 0 1 -686 0" stroke="url(#home-wide-orbit-light)" stroke-width="6.2"/>
+                <path d="M710 0 A710 212 0 0 1 -710 0" stroke="#1468dd" stroke-width="28" opacity=".18"/>
+                <path d="M710 0 A710 212 0 0 1 -710 0" stroke="#27b8f7" stroke-width="13" opacity=".43"/>
+                <path d="M710 0 A710 212 0 0 1 -710 0" stroke="url(#home-wide-orbit-light)" stroke-width="6.2"/>
               </g>
               <g data-orbit-depth><g data-orbit-satellite transform="translate(800 738)">
                 <circle r="137" fill="url(#home-glass-halo)"/>
