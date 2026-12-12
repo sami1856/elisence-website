@@ -579,6 +579,29 @@
     }
   </style>
 <script src="/media/hero-motion.js?motion=1" defer></script>
+  <style id="home-social-bubble-style">
+    .home-footer-core { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.12rem .65rem; }
+    .home-social-defs { position:absolute; width:0; height:0; pointer-events:none; }
+    .home-social { display:flex; justify-content:flex-end; align-items:center; gap:4px; flex:1 0 100%; }
+    .home-footer .home-social-chip { display:grid; place-items:center; flex:0 0 52px; width:52px; height:44px; min-height:44px; padding:0; text-decoration:none; border-radius:12px; }
+    .home-social-chip svg { display:block; width:49px; height:38px; overflow:visible; filter:drop-shadow(0 2px 4px #009dff55); transition:transform .2s ease, filter .2s ease; }
+    .home-social-chip[aria-disabled="true"] { opacity:.52; cursor:default; }
+    .home-social a:focus-visible { outline:2px solid #a5efff; outline-offset:1px; }
+    .home-social a:focus-visible svg, .home-social a:active svg { transform:scale(1.08); filter:drop-shadow(0 4px 7px #2bbaffc0); }
+    @media (hover:hover) { .home-social a:hover svg { transform:scale(1.08); filter:drop-shadow(0 4px 7px #2bbaffc0); } }
+    @media (min-width:960px) {
+      .home-social { position:absolute; right:max(18px,env(safe-area-inset-right)); top:50%; transform:translateY(-50%); }
+    }
+    @media (min-width:960px) and (max-width:1023px) {
+      .home-social { gap:2px; }
+      .home-footer .home-social-chip { flex-basis:46px; width:46px; }
+      .home-social-chip svg { width:43px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .home-social-chip svg { transition:none; }
+      .home-social a:focus-visible svg, .home-social a:hover svg, .home-social a:active svg { transform:none; }
+    }
+  </style>
 </head>
 <body>
 
@@ -760,7 +783,33 @@
       </div>
     </section>
   </main>
-  <footer class="home-footer"><span>ELISENCE</span><a href="/universe/">ELISENCE Universe</a><a href="/concept.html#demo">Try the appointment-sharing demo</a><a href="https://elisence.com/privacy.html">Privacy</a><a href="https://www.youtube.com/@ELISENCEOfficial" aria-label="ELISENCE on YouTube">YouTube</a><a href="https://www.linkedin.com/company/elisence" aria-label="ELISENCE on LinkedIn">LinkedIn</a></footer>
+  <footer class="home-footer">
+    <div class="home-footer-core"><span>ELISENCE</span><a href="/universe/">ELISENCE Universe</a><a href="/concept.html#demo">Try the appointment-sharing demo</a><a href="https://elisence.com/privacy.html">Privacy</a></div>
+    <svg class="home-social-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="social-glass" cx="31%" cy="15%" r="94%">
+          <stop stop-color="#7edbff"/><stop offset=".24" stop-color="#1c6d9d"/><stop offset=".58" stop-color="#072e55"/><stop offset=".78" stop-color="#061f3d"/><stop offset="1" stop-color="#1b79ac"/>
+        </radialGradient>
+        <linearGradient id="social-rim" x2=".82" y2="1">
+          <stop stop-color="#d4faff"/><stop offset=".43" stop-color="#6acdf6"/><stop offset=".67" stop-color="#296ba3"/><stop offset="1" stop-color="#9df5ff"/>
+        </linearGradient>
+        <linearGradient id="social-glint" x2="0" y2="1">
+          <stop stop-color="#e1faff" stop-opacity=".69"/><stop offset="1" stop-color="#6bceff" stop-opacity="0"/>
+        </linearGradient>
+        <g id="social-bubble-shell">
+          <path d="M30 3C14 3 3 12 3 24c0 6 3 11 9 15 2 2-1 7-4 10-1 1 0 2 2 2 5-1 9-4 13-7 3 1 7 1 14 1h4c16 0 27-8 27-21S57 3 41 3Z" fill="url(#social-glass)" stroke="url(#social-rim)" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M7 22C9 12 19 6 31 5h10c10 0 19 4 22 11 1 3-1 4-5 3-13-6-30-7-45 1-2 1-4 2-6 2Z" fill="url(#social-glint)" opacity=".75"/>
+          <path d="M13 16C18 8 26 6 36 6m8 37c9-1 15-4 20-10" fill="none" stroke="#a6edff" stroke-opacity=".57" stroke-linecap="round"/>
+        </g>
+      </defs>
+    </svg>
+    <nav class="home-social" aria-label="ELISENCE social media">
+      <span class="home-social-chip" role="link" aria-disabled="true" aria-label="ELISENCE on Instagram, link not yet available"><svg viewBox="0 0 72 54" aria-hidden="true" focusable="false" style="color:#b6f1ff"><use href="#social-bubble-shell"/><g fill="none" stroke="currentColor" stroke-width="2.3"><rect x="24.5" y="13" width="22" height="22" rx="6"/><circle cx="35.5" cy="24" r="5.25"/></g><circle cx="42" cy="17.7" r="1.4" fill="currentColor"/></svg></span>
+      <span class="home-social-chip" role="link" aria-disabled="true" aria-label="ELISENCE on X, link not yet available"><svg viewBox="0 0 72 54" aria-hidden="true" focusable="false" style="color:#b6f1ff"><use href="#social-bubble-shell"/><path fill="currentColor" d="M25 13h6.5l5.1 7 6-7h3l-7.7 8.8L47 35h-6.5l-5.8-7.8-6.9 7.8h-3l8.6-9.8L25 13Zm3.9 2 12.7 18h1.6L30.4 15h-1.5Z"/></svg></span>
+      <a class="home-social-chip" href="https://www.youtube.com/@ELISENCEOfficial" aria-label="ELISENCE on YouTube"><svg viewBox="0 0 72 54" aria-hidden="true" focusable="false" style="color:#b6f1ff"><use href="#social-bubble-shell"/><rect x="23" y="15.5" width="25" height="17" rx="5" fill="currentColor"/><path d="m33 20 7 4-7 4z" fill="#062e50"/></svg></a>
+      <a class="home-social-chip" href="https://www.linkedin.com/company/elisence" aria-label="ELISENCE on LinkedIn"><svg viewBox="0 0 72 54" aria-hidden="true" focusable="false" style="color:#b6f1ff"><use href="#social-bubble-shell"/><g fill="currentColor"><circle cx="29.7" cy="19" r="1.6"/><path d="M28.2 22h3v9h-3zm5.4 0h2.8v1.2c.6-1 1.5-1.4 2.7-1.4 2.1 0 3.4 1.3 3.4 3.8V31h-3v-5c0-1.2-.4-1.8-1.4-1.8s-1.5.8-1.5 1.9V31h-3z"/></g><rect x="24.4" y="12.8" width="22.2" height="22.2" rx="3.1" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+    </nav>
+  </footer>
 
   <script>
     function followIntroBookmark() {
