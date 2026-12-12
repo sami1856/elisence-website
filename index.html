@@ -614,6 +614,32 @@
       .home-social a:focus-visible svg, .home-social a:hover svg, .home-social a:active svg { transform:none; }
     }
   </style>
+  <style id="home-glass-portals">
+    .portal-glass-defs { position:absolute; width:0; height:0; pointer-events:none; }
+    .hero-routes .portal { isolation:isolate; box-shadow:none; transition:filter .2s ease; }
+    .hero-routes .portal::before { inset:auto 11% -9px; height:16px; z-index:-1;
+      background:radial-gradient(ellipse at center, #21cbffba 0%, #126cd680 36%, transparent 72%);
+      opacity:.62; transition:opacity .22s ease, transform .22s ease; }
+    .portal-glass-skin { position:absolute; inset:0; display:block; width:100%; height:100%;
+      overflow:visible; pointer-events:none; filter:drop-shadow(0 0 10px #007bff54);
+      transition:filter .22s ease; }
+    .hero-routes .portal-icon { color:#87ecff; filter:drop-shadow(0 0 4px #16a9ffb0); }
+    .hero-routes .portal-desc { color:#d6e8f6; }
+    .hero-routes .portal:is(:hover,:focus-visible,:active) { transform:none; box-shadow:none; }
+    .hero-routes .portal:is(:hover,:focus-visible,:active)::before { opacity:1; transform:scale(1.13); }
+    .hero-routes .portal:is(:hover,:focus-visible,:active) .portal-glass-skin {
+      filter:drop-shadow(0 0 13px #129cff92) brightness(1.08);
+    }
+    .hero-routes .portal:focus-visible { outline-color:#b4f3ff; }
+    @media (prefers-reduced-motion:reduce) {
+      .hero-routes .portal,.hero-routes .portal::before,.portal-glass-skin { transition:none; }
+    }
+    @media (forced-colors:active) {
+      .hero-routes .portal { border:1px solid ButtonText; }
+      .hero-routes .portal::before,.portal-glass-skin { display:none; }
+      .hero-routes .portal-icon,.hero-routes .portal-desc { color:ButtonText; }
+    }
+  </style>
 </head>
 <body>
 
@@ -709,16 +735,44 @@
 
       <!-- Route portals -->
       <nav class="hero-routes" aria-label="Choose your path">
+        <svg class="portal-glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="home-portal-glass" cx="51%" cy="40%" r="62%">
+              <stop offset="0" stop-color="#061328"/><stop offset=".49" stop-color="#05142a"/><stop offset=".72" stop-color="#082043"/><stop offset=".87" stop-color="#0b3a6b"/><stop offset="1" stop-color="#149ee2"/>
+            </radialGradient>
+            <linearGradient id="home-portal-rim" x1="0%" y1="3%" x2="90%" y2="99%">
+              <stop offset="0" stop-color="#39bfff"/><stop offset=".17" stop-color="#d7faff"/><stop offset=".37" stop-color="#159cf1"/><stop offset=".61" stop-color="#0953a3"/><stop offset=".82" stop-color="#35cdff"/><stop offset=".96" stop-color="#c0f7ff"/><stop offset="1" stop-color="#0573c8"/>
+            </linearGradient>
+            <linearGradient id="home-portal-inner-rim" x1="18%" y1="0%" x2="84%" y2="100%">
+              <stop offset="0" stop-color="#caefff" stop-opacity=".75"/><stop offset=".48" stop-color="#41a9fd" stop-opacity=".12"/><stop offset=".75" stop-color="#2c81e5" stop-opacity=".20"/><stop offset="1" stop-color="#70eaff" stop-opacity=".86"/>
+            </linearGradient>
+            <linearGradient id="home-portal-shine" x1="20%" y1="12%" x2="75%" y2="82%">
+              <stop offset="0" stop-color="#d4fcff" stop-opacity=".94"/><stop offset=".30" stop-color="#78d8ff" stop-opacity=".70"/><stop offset=".69" stop-color="#207ed6" stop-opacity=".20"/><stop offset="1" stop-color="#207ed6" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="home-portal-refract" x1="0%" y1="45%" x2="100%" y2="45%">
+              <stop offset="0" stop-color="#073d85" stop-opacity="0"/><stop offset=".72" stop-color="#1b7dd9" stop-opacity=".18"/><stop offset="1" stop-color="#63d7ff" stop-opacity=".78"/>
+            </linearGradient>
+            <linearGradient id="home-portal-lower" x1="40%" y1="40%" x2="68%" y2="100%">
+              <stop offset="0" stop-color="#147ad9" stop-opacity="0"/><stop offset=".70" stop-color="#1367be" stop-opacity=".18"/><stop offset="1" stop-color="#39d6ff" stop-opacity=".68"/>
+            </linearGradient>
+            <g id="home-portal-skin-shape">
+              <ellipse cx="100" cy="145" rx="97.5" ry="142.5" fill="url(#home-portal-glass)" stroke="url(#home-portal-rim)" stroke-width="3.4"/>
+              <ellipse cx="100" cy="145" rx="93" ry="137.5" fill="none" stroke="url(#home-portal-inner-rim)" stroke-width="1.8"/>
+              <path d="M13 123C22 53 56 13 99 9c18-1 32 5 38 14C101 15 53 53 23 122c-4 9-6 6-10 1Z" fill="url(#home-portal-shine)"/>
+              <path d="M151 43c24 15 42 54 40 100-1 6-3 7-5 1-6-26-17-37-27-47-7-8-6-32-8-54Z" fill="url(#home-portal-refract)"/>
+              <path d="M14 192c18 54 48 78 86 81 38 2 66-29 83-59-14 41-47 72-82 72-39 0-75-36-87-94Z" fill="url(#home-portal-lower)"/>
+            </g>
+          </defs>
+        </svg>
 
         <!-- For People -->
         <a href="/for-people/"
            class="portal portal--ppl">
+          <svg class="portal-glass-skin" viewBox="0 0 200 290" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#home-portal-skin-shape"/></svg>
           <div class="portal-inner">
-            <svg class="portal-icon" width="34" height="34" viewBox="0 0 34 34"
-                 fill="none" aria-hidden="true">
-              <circle cx="17" cy="12" r="6" stroke="rgba(80,200,255,0.88)" stroke-width="1.5"/>
-              <path d="M4.5 33c0-6.904 5.596-12.5 12.5-12.5S29.5 26.096 29.5 33"
-                    stroke="rgba(80,200,255,0.88)" stroke-width="1.5" stroke-linecap="round"/>
+            <svg class="portal-icon" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+              <circle cx="17" cy="9.5" r="6.3" stroke="currentColor" stroke-width="2.15"/>
+              <path d="M5.9 30.6a11.1 11.1 0 0 1 22.2 0" stroke="currentColor" stroke-width="2.15" stroke-linecap="round"/>
             </svg>
             <span class="portal-label">For<br>People</span>
             <span class="portal-desc">Life, health<br>and connection</span>
@@ -729,15 +783,10 @@
         <!-- For Institutions -->
         <a href="/for-institutions/"
            class="portal portal--ins">
+          <svg class="portal-glass-skin" viewBox="0 0 200 290" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#home-portal-skin-shape"/></svg>
           <div class="portal-inner">
-            <svg class="portal-icon" width="34" height="34" viewBox="0 0 34 34"
-                 fill="none" aria-hidden="true">
-              <path d="M3 17.5L17 6l14 11.5" stroke="rgba(185,215,255,0.88)"
-                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="6" y="18" width="22" height="12" rx="1"
-                    stroke="rgba(185,215,255,0.88)" stroke-width="1.5"/>
-              <rect x="13.5" y="22" width="7" height="8" rx="0.8"
-                    stroke="rgba(185,215,255,0.88)" stroke-width="1.3"/>
+            <svg class="portal-icon" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+              <path d="M3.5 12.8 17 4.4l13.5 8.4H3.5zm4 4.2v10m6.3-10v10m6.4-10v10m6.3-10v10M4.8 27.8h24.4M3 31h28" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span class="portal-label">For<br>Institutions</span>
             <span class="portal-desc">Care, research<br>and public health</span>
