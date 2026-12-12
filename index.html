@@ -578,7 +578,19 @@
       .hero-feature-key { transition: none; transform: none !important; }
     }
   </style>
-<script src="/media/hero-motion.js?motion=1" defer></script>
+  <style id="home-glass-earth-style">
+    .hero .orb-system--glass { animation:none; }
+    .hero-glass-art { display:block; width:100%; height:100%; overflow:visible; pointer-events:none; }
+    .hero-glass-float { animation:home-earth-float 10s ease-in-out infinite; animation-play-state:paused; }
+    .orb-system--glass.is-moving .hero-glass-float { animation-play-state:running; }
+    @keyframes home-earth-float { 0%,100%{transform:translateY(0)} 25%{transform:translateY(-2.5%)} 75%{transform:translateY(2.5%)} }
+    .hero-glass-toggle { position:absolute; inset:auto -8px -5px auto; display:grid; place-items:center; width:44px; height:44px; border:0; padding:0; background:none; color:#acd9f5; cursor:pointer; border-radius:50%; }
+    .hero-glass-toggle[hidden] { display:none; }
+    .hero-glass-toggle svg { border:1px solid #4783aa; border-radius:50%; width:22px; height:22px; padding:3px; background:#0a1930; }
+    .hero-glass-toggle:focus-visible { outline:2px solid #b5f4ff; outline-offset:0; }
+    @media (prefers-reduced-motion:reduce) { .hero-glass-float { animation:none; } }
+  </style>
+<script src="/media/home-glass-orbit-v1.js" defer></script>
   <style id="home-social-bubble-style">
     .home-footer-core { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:.12rem .65rem; }
     .home-social-defs { position:absolute; width:0; height:0; pointer-events:none; }
@@ -628,97 +640,35 @@
            Coordinates: viewBox "-145 -90 290 180"
            Ring centre (0,6), rx=108, ry=27, tilt=15°
       ════════════════════════════════════════════════════ -->
-      <div class="orb-system" aria-hidden="true">
-
-        <!-- LAYER 1 — Back arc (renders BEHIND the orb)
-             006D: rear arc is brighter and more luminous — creates halo/backlit effect -->
-        <svg class="ring-svg ring-back" viewBox="-145 -90 290 180"
-             xmlns="http://www.w3.org/2000/svg">
+      <div class="orb-system orb-system--glass">
+        <svg class="hero-glass-art" viewBox="119 48 1298 928" aria-hidden="true" focusable="false">
           <defs>
-            <!-- Wide blur for halo bleed around sphere limb -->
-            <clipPath id="home-orbit-back-clip" clipPathUnits="userSpaceOnUse"><rect x="-120" y="-28" width="240" height="34"/></clipPath>
-            <filter id="glow-back-wide" x="-100%" y="-500%" width="300%" height="1100%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <filter id="glow-back-mid" x="-80%" y="-300%" width="260%" height="700%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
+            <radialGradient id="home-glass-orb" cx="26%" cy="18%" r="81%"><stop stop-color="#e0faff"/><stop offset=".25" stop-color="#51c8f2"/><stop offset=".58" stop-color="#163d67"/><stop offset=".84" stop-color="#092444"/><stop offset="1" stop-color="#4ca7d8"/></radialGradient>
+            <linearGradient id="home-glass-rim" x2="100%" y2="100%"><stop stop-color="#e4fbff"/><stop offset=".5" stop-color="#3fa9e3"/><stop offset="1" stop-color="#92e7ff"/></linearGradient>
+            <radialGradient id="home-glass-halo"><stop offset=".53" stop-color="#41c8ff" stop-opacity=".47"/><stop offset="1" stop-color="#41c8ff" stop-opacity="0"/></radialGradient>
+            <mask id="home-glass-occlusion" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="white"/><circle cx="762" cy="522" r="421" fill="black"/></mask>
           </defs>
-          <g transform="rotate(15, 0, 6)">
-            <!-- Outer halo (wide diffuse glow — bleeds around sphere silhouette) -->
-            <path d="M 108,6 A 108,27 0 0,0 -108,6"
-                  fill="none"
-                  stroke="rgba(0,160,255,0.22)"
-                  stroke-width="22"
-                  stroke-linecap="round"
-                  filter="url(#glow-back-wide)"/>
-            <!-- Mid glow -->
-            <path d="M 108,6 A 108,27 0 0,0 -108,6"
-                  fill="none"
-                  stroke="rgba(0,190,255,0.58)"
-                  stroke-width="5.5"
-                  stroke-linecap="round"
-                  filter="url(#glow-back-mid)"/>
-            <!-- Core bright line -->
-            <path d="M 108,6 A 108,27 0 0,0 -108,6"
-                  fill="none"
-                  stroke="rgba(200,238,255,0.94)"
-                  stroke-width="1.8"
-                  stroke-linecap="round"/>
-            <g clip-path="url(#home-orbit-back-clip)"><circle class="hero-motion-dot" r="3" fill="#c7ebff" filter="url(#glow-dot)"><animateMotion data-hero-motion begin="indefinite" dur="5.2s" repeatCount="indefinite" path="M 108,6 A 108,27 0 0,0 -108,6 A 108,27 0 0,0 108,6" /></circle></g>
+          <g class="hero-glass-float">
+            <g transform="rotate(-10.5 768 512)">
+              <image href="/media/home-glass-earth-v1.svg" width="1536" height="1024"/>
+              <g data-orbit-depth><g data-orbit-satellite transform="translate(790 690)">
+                <circle r="104" fill="url(#home-glass-halo)"/>
+                <circle r="70" fill="url(#home-glass-orb)" stroke="url(#home-glass-rim)" stroke-width="4"/>
+                <path d="M-53,-33 Q-26,-69 16,-62" fill="none" stroke="#e1faff" stroke-width="3" opacity=".53" stroke-linecap="round"/>
+                <g stroke="#e9fbff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <g data-orbit-icon="0"><path d="M0 29C-6 23-34 9-34-10C-34-32-9-36 0-19C9-36 34-32 34-10C34 9 6 23 0 29Z"/><path d="M-29 1h13l7-13 8 23 7-10h23"/></g>
+                  <g data-orbit-icon="1" display="none"><path d="M-10-30h20v20h20v20H10v20h-20V10h-20v-20h20Z"/></g>
+                  <g data-orbit-icon="2" display="none"><path d="M-24 26C-35 9-22-16 28-27C30 12 6 30-18 22M-28 31C-17 14-3 2 13-11"/></g>
+                  <g data-orbit-icon="3" display="none"><path d="M-33 30h66M-26 21V4h13v17zM-6 21v-28H7v28zM14 21v-43h13v43z"/></g>
+                  <g data-orbit-icon="4" display="none"><rect x="-25" y="-25" width="50" height="50" rx="6"/><path d="M-15-32v7M0-32v7M15-32v7M-15 25v7M0 25v7M15 25v7M-32-15h7M-32 0h7M-32 15h7M25-15h7M25 0h7M25 15h7M-16 10l8-20 8 20M-13 4h10M10-10h11M15.5-10v20M10 10h11" stroke-width="4"/></g>
+                </g>
+              </g></g>
+            </g>
           </g>
         </svg>
-
-        <!-- LAYER 2 — The orb (positioned by CSS absolute / z-index 1) -->
-        <div class="hero-orb">
-          <div class="orb-p orb-p1"></div>
-          <div class="orb-p orb-p2"></div>
-          <div class="orb-p orb-p3"></div>
-        </div>
-
-        <!-- LAYER 3 — Front arc (renders IN FRONT of the orb) -->
-        <svg class="ring-svg ring-front" viewBox="-145 -90 290 180"
-             xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <clipPath id="home-orbit-front-clip" clipPathUnits="userSpaceOnUse"><rect x="-120" y="6" width="240" height="34"/></clipPath>
-            <!-- Layered glow filter for front arc -->
-            <filter id="glow-front" x="-60%" y="-200%" width="220%" height="500%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <!-- Stronger glow for the traveling dot -->
-            <filter id="glow-dot" x="-300%" y="-300%" width="700%" height="700%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
-              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-          </defs>
-
-          <g transform="rotate(15, 0, 6)">
-
-            <!-- Front arc: from left (-108,6) CCW through BOTTOM to right (108,6)
-                 006D: front arc is SOFTER than the rear arc — single glow + muted core -->
-            <!-- Single glow layer (softer than back arc) -->
-            <path d="M -108,6 A 108,27 0 0,0 108,6"
-                  fill="none"
-                  stroke="rgba(0,145,255,0.28)"
-                  stroke-width="9"
-                  stroke-linecap="round"
-                  filter="url(#glow-front)"/>
-            <!-- Core line (dimmer than back arc) -->
-            <path d="M -108,6 A 108,27 0 0,0 108,6"
-                  fill="none"
-                  stroke="rgba(150,215,255,0.78)"
-                  stroke-width="1.5"
-                  stroke-linecap="round"/>
-
-            <circle class="hero-motion-still" cx="36" cy="31" r="3" fill="#c7ebff" filter="url(#glow-dot)" />
-            <g clip-path="url(#home-orbit-front-clip)"><circle class="hero-motion-dot" r="3" fill="#c7ebff" filter="url(#glow-dot)"><animateMotion data-hero-motion begin="indefinite" dur="5.2s" repeatCount="indefinite" path="M 108,6 A 108,27 0 0,0 -108,6 A 108,27 0 0,0 108,6" /></circle></g>
-
-          </g>
-        </svg>
-
+        <button class="hero-glass-toggle" type="button" aria-label="Pause globe animation" hidden>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path data-pause-glyph d="M5.5 4v8m5-8v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
       </div><!-- /.orb-system -->
 
       <!-- Official slogan — two balanced lines -->
@@ -732,7 +682,7 @@
 
       <!-- Tagline -->
       <p class="hero-tagline">
-        A digital health ecosystem for people, care teams and institutions.
+        A digital health, wellness and care ecosystem for people, care teams and institutions.
       </p>
 
       <a class="hero-explainer-link" href="/what-is-elisence/">What is ELISENCE?</a>
